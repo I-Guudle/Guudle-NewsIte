@@ -61,6 +61,42 @@
     return `${basePath()}pages/contact.html`;
   }
 
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing) {
+        resolve();
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function assetsBase() {
+    if (window.GuudleSite?.getBasePath) return `${window.GuudleSite.getBasePath()}assets/js/`;
+    const current = document.querySelector('script[src*="offer-popup.js"]');
+    if (current?.src) return current.src.replace(/offer-popup\.js.*$/, '');
+    return 'assets/js/';
+  }
+
+  async function ensureContactModule() {
+    if (window.GuudleContact?.isConfigured?.()) return true;
+    const base = assetsBase();
+    try {
+      await loadScript(`${base}supabase-config.js`);
+      await loadScript(`${base}supabase-config.local.js`);
+      await loadScript(`${base}contact-form.js`);
+      return Boolean(window.GuudleContact?.isConfigured?.());
+    } catch {
+      return false;
+    }
+  }
+
   function logoUrl() {
     return `${basePath()}logo/GUUDLE-LOGO22-1.png`;
   }
@@ -416,9 +452,12 @@
     const form = document.getElementById('guudle-offer-form');
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (window.GuudleContact) {
+      await ensureContactModule();
+      if (window.GuudleContact?.isConfigured?.()) {
+        form.dataset.guudleBound = '1';
         const result = await window.GuudleContact.submitFromForm(form, {
-          service: 'Website offer enquiry',
+          requireService: true,
+          service: window.GuudleContact.inferService(form) || 'Website offer enquiry',
           sourcePage: window.GuudleContact.sourcePage(),
         });
         if (result.ok) showSuccessView();

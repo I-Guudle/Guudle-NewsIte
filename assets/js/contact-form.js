@@ -263,6 +263,43 @@
     return payload;
   }
 
+  /** Multi-step contact inquiry — map extra fields into allowed Supabase columns */
+  function enrichInquiryPayload(form, payload) {
+    if (!form) return payload;
+
+    var jobTitle = sanitizeText(valueOf(form, ['job_title']), 120);
+    if (jobTitle && payload.project_type) {
+      payload.project_type = sanitizeText(payload.project_type + ' — ' + jobTitle, 200);
+    } else if (jobTitle && !payload.project_type) {
+      payload.project_type = jobTitle;
+    }
+
+    var timeline = sanitizeText(valueOf(form, ['timeline']), 120);
+    var extras = [];
+    var detailFields = [
+      ['Timeline', timeline],
+      ['Business objectives', valueOf(form, ['business_objectives'])],
+      ['Target audience', valueOf(form, ['target_audience'])],
+      ['Current challenges', valueOf(form, ['current_challenges'])],
+      ['Desired features', valueOf(form, ['desired_features'])],
+      ['Preferred technology', valueOf(form, ['preferred_tech'])],
+      ['Additional notes', valueOf(form, ['additional_notes'])],
+    ];
+    detailFields.forEach(function (pair) {
+      var label = pair[0];
+      var val = sanitizeText(pair[1], 2000);
+      if (val) extras.push(label + ': ' + val);
+    });
+
+    if (extras.length) {
+      var block = extras.join('\n');
+      payload.message = sanitizeText(
+        payload.message + (payload.message ? '\n\n---\n' : '') + block,
+        8000
+      );
+    }
+  }
+
   async function insertSubmission(row) {
     var c = cfg();
     var endpoint =
@@ -270,9 +307,19 @@
       '/rest/v1/' +
       encodeURIComponent(c.table || 'Guudleitsolutions');
 
-    // Drop null/empty optional fields (cleaner inserts)
+    var blockedKeys = {
+      status: 1,
+      archived_at: 1,
+      internal_notes: 1,
+      id: 1,
+      created_at: 1,
+      updated_at: 1,
+    };
+
+    // Drop null/empty optional fields and never send server-controlled columns
     var payload = {};
     Object.keys(row).forEach(function (key) {
+      if (blockedKeys[key]) return;
       var val = row[key];
       if (val !== null && val !== undefined && val !== '') payload[key] = val;
     });
@@ -322,13 +369,16 @@
     var result = validateForm(form, options);
     if (!result.ok) return { ok: false, validation: true };
 
-    if (options.multiService) {
-      result.payload = collectServicesCheckbox(form, result.payload);
-      if (!result.payload.service) {
-        var errHost = form.querySelector('#services-error');
-        if (errHost) errHost.hidden = false;
-        return { ok: false, validation: true };
+    if (options.multiService || form.id === 'inquiry-form') {
+      if (options.multiService) {
+        result.payload = collectServicesCheckbox(form, result.payload);
+        if (!result.payload.service) {
+          var errHost = form.querySelector('#services-error');
+          if (errHost) errHost.hidden = false;
+          return { ok: false, validation: true };
+        }
       }
+      enrichInquiryPayload(form, result.payload);
     }
 
     if (!isConfigured()) {
