@@ -50,8 +50,14 @@ const projects = [
 
 const dir = path.join(__dirname, '..', 'pages', 'case-studies');
 fs.mkdirSync(dir, { recursive: true });
+const redirected = new Set([
+  'guudle-taxi', 'healthcare-platform', 'financial-management', 'fleet-management',
+  'erp-platform', 'civic-portal', 'booking-platform', 'analytics-platform',
+  'customer-portal', 'business-management',
+]);
 
 for (const [id, title, desc] of projects) {
+  if (redirected.has(id)) continue;
   const url = `https://guudle.com/pages/case-studies/${id}.html`;
   const html = `<!DOCTYPE html>
 <html lang="en">

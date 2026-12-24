@@ -642,3 +642,25 @@ body.guudle-site:not(.home-saas) .gv-solid--navy .gstory-timeline p {
     transform: none !important;
   }
 }
+
+body.pf-page .pf-hero,
+body.guudle-site.pf-page main > section.pf-hero {
+  background: #071629 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+body.pf-page .pf-hero h1,
+body.pf-page .pf-hero p,
+body.pf-page .pf-hero a:not(.ow-btn) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+body.pf-page main .dash a,
+body.pf-page main .lgx-side a {
+  color: #dbe7f5 !important;
+  -webkit-text-fill-color: #dbe7f5 !important;
+}
+body.pf-page main .lgx-side a.is-on {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}

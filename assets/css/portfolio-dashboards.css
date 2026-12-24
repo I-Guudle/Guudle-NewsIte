@@ -1,0 +1,165 @@
+/* Unique demonstration dashboards — each product has its own layout language */
+
+/* 02 Logistics — map-first operations console */
+.lgx { display: grid; grid-template-columns: 210px 1fr; min-height: 560px; background: #0b1726; color: #dbe7f5; }
+.lgx-side { background: #08111c; padding: 1rem 0.85rem; border-right: 1px solid #1d3148; }
+.lgx-brand { font-weight: 800; letter-spacing: 0.08em; color: #f5b942; margin-bottom: 1.1rem; }
+.lgx-side a { display: block; color: #9fb3c9; text-decoration: none; padding: 0.42rem 0.5rem; border-radius: 0.4rem; font-size: 0.82rem; }
+.lgx-side a.is-on { background: #16304a; color: #fff; }
+.lgx-main { padding: 1rem; display: grid; gap: 0.85rem; }
+.lgx-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+.lgx-kpi { background: #12263b; border: 1px solid #23415f; border-radius: 0.7rem; padding: 0.7rem; }
+.lgx-kpi b { display: block; font-size: 1.25rem; color: #fff; }
+.lgx-kpi span { font-size: 0.72rem; color: #8eabc6; }
+.lgx-board { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 0.75rem; }
+.lgx-map {
+  min-height: 280px; border-radius: 0.8rem; position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(245,185,66,0.18), transparent 28%),
+    linear-gradient(180deg, #12304a, #0d2236);
+  border: 1px solid #23415f;
+}
+.lgx-road { position: absolute; background: rgba(255,255,255,0.08); }
+.lgx-pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #f5b942; box-shadow: 0 0 0 6px rgba(245,185,66,0.18); }
+.lgx-list { background: #12263b; border-radius: 0.8rem; padding: 0.75rem; border: 1px solid #23415f; }
+.lgx-chip { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 999px; font-size: 0.68rem; background: #1d4d3a; color: #9be7c0; }
+.lgx-chip.warn { background: #4a3414; color: #f5b942; }
+
+/* 03 Healthcare — clinical operations board */
+.hcx { background: #f3f7f6; color: #16332e; min-height: 560px; }
+.hcx-top { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1rem; background: #0f6e62; color: #fff; }
+.hcx-top strong { letter-spacing: 0.04em; }
+.hcx-body { display: grid; grid-template-columns: 180px 1fr; }
+.hcx-nav { background: #e7f1ef; padding: 0.9rem; min-height: 500px; }
+.hcx-nav span { display: block; padding: 0.45rem 0.5rem; border-radius: 0.45rem; font-size: 0.82rem; margin-bottom: 0.2rem; }
+.hcx-nav span.is-on { background: #0f6e62; color: #fff; }
+.hcx-main { padding: 0.9rem; display: grid; gap: 0.75rem; }
+.hcx-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+.hcx-card { background: #fff; border-radius: 0.8rem; padding: 0.75rem; border: 1px solid #d5e6e2; }
+.hcx-card b { display: block; font-size: 1.3rem; }
+.hcx-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0.75rem; }
+.hcx-panel { background: #fff; border-radius: 0.8rem; padding: 0.8rem; border: 1px solid #d5e6e2; }
+.hcx-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #edf4f2; font-size: 0.82rem; }
+.hcx-tag { background: #e7f6f2; color: #0f6e62; border-radius: 999px; padding: 0.1rem 0.45rem; font-size: 0.7rem; }
+
+/* 04 Finance — ledger and cash console */
+.fnx { background: #14110d; color: #f4ead7; min-height: 560px; padding: 1rem; }
+.fnx-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 0.9rem; }
+.fnx-head h3 { margin: 0; font-family: Georgia, serif; font-weight: 500; }
+.fnx-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+.fnx-kpi { background: #1d1913; border: 1px solid #3a3124; padding: 0.8rem; }
+.fnx-kpi b { display: block; color: #e0b15a; font-size: 1.25rem; }
+.fnx-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 0.75rem; margin-top: 0.8rem; }
+.fnx-panel { background: #1d1913; border: 1px solid #3a3124; padding: 0.8rem; }
+.fnx-bars { display: flex; align-items: end; gap: 0.45rem; height: 140px; }
+.fnx-bars i { flex: 1; background: linear-gradient(#e0b15a, #8a6230); display: block; }
+.fnx table th { color: #b9a78a; font-weight: 600; }
+.fnx table td { border-top: 1px solid #3a3124; }
+
+/* 05 Government — civic service desk */
+.gvx { background: #f6f3ea; color: #1d2a24; min-height: 560px; }
+.gvx-banner { background: #1f4d3a; color: #f6f3ea; padding: 0.85rem 1rem; display: flex; justify-content: space-between; }
+.gvx-body { display: grid; grid-template-columns: 200px 1fr; }
+.gvx-nav { background: #ece6d6; padding: 0.9rem; }
+.gvx-nav div { padding: 0.45rem 0.5rem; margin-bottom: 0.2rem; font-size: 0.84rem; }
+.gvx-nav .is-on { background: #1f4d3a; color: #fff; }
+.gvx-main { padding: 0.9rem; display: grid; gap: 0.75rem; }
+.gvx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; }
+.gvx-stat { background: #fff; border: 1px solid #ddd4bf; padding: 0.7rem; }
+.gvx-stat b { display: block; font-size: 1.2rem; color: #1f4d3a; }
+.gvx-cols { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0.75rem; }
+.gvx-panel { background: #fff; border: 1px solid #ddd4bf; padding: 0.8rem; }
+.gvx-status { font-size: 0.72rem; padding: 0.1rem 0.4rem; background: #e7efe9; color: #1f4d3a; }
+
+/* 06 ERP — modular operations wall */
+.erx { background: #10151c; color: #e8edf3; min-height: 560px; }
+.erx-top { display: flex; gap: 0.5rem; padding: 0.8rem; background: #18202b; border-bottom: 1px solid #2a3646; }
+.erx-top span { padding: 0.3rem 0.6rem; border-radius: 0.35rem; font-size: 0.78rem; background: #222c3a; }
+.erx-top span.is-on { background: #3d6df2; }
+.erx-body { padding: 0.85rem; display: grid; gap: 0.75rem; }
+.erx-mods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+.erx-mod { background: #18202b; border: 1px solid #2a3646; padding: 0.65rem; min-height: 78px; }
+.erx-mod b { display: block; font-size: 1.05rem; }
+.erx-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.65rem; }
+.erx-panel { background: #18202b; border: 1px solid #2a3646; padding: 0.75rem; min-height: 180px; }
+.erx-bar { height: 8px; background: #2a3646; margin: 0.4rem 0; }
+.erx-bar i { display: block; height: 8px; background: #3d6df2; }
+
+/* 07 Analytics — visualisation studio */
+.anx { background: #0c1020; color: #e8ecff; min-height: 560px; padding: 0.9rem; }
+.anx-head { display: flex; justify-content: space-between; margin-bottom: 0.8rem; }
+.anx-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; }
+.anx-kpi { background: #161b33; border: 1px solid #2b3358; border-radius: 0.8rem; padding: 0.7rem; }
+.anx-kpi b { display: block; font-size: 1.3rem; color: #8ea2ff; }
+.anx-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 0.7rem; margin-top: 0.75rem; }
+.anx-panel { background: #161b33; border: 1px solid #2b3358; border-radius: 0.8rem; padding: 0.8rem; }
+.anx-chart { height: 180px; display: flex; align-items: end; gap: 0.4rem; }
+.anx-chart i { flex: 1; background: linear-gradient(#8ea2ff, #3b4cca); border-radius: 0.3rem 0.3rem 0 0; }
+.anx-line { height: 120px; background:
+  linear-gradient(180deg, transparent 60%, rgba(142,162,255,0.12)),
+  repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(255,255,255,0.04) 29px);
+  position: relative; }
+.anx-line svg { width: 100%; height: 120px; }
+
+/* 08 Booking — calendar operations */
+.bkx { background: #fff7f3; color: #3b241c; min-height: 560px; }
+.bkx-top { background: #c4512c; color: #fff; padding: 0.85rem 1rem; display: flex; justify-content: space-between; }
+.bkx-body { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 0.8rem; padding: 0.85rem; }
+.bkx-cal { background: #fff; border: 1px solid #f0d3c6; border-radius: 0.9rem; padding: 0.8rem; }
+.bkx-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
+.bkx-days span { background: #fff1ea; min-height: 52px; padding: 0.3rem; font-size: 0.72rem; border-radius: 0.35rem; }
+.bkx-days span.has { background: #c4512c; color: #fff; }
+.bkx-side { display: grid; gap: 0.6rem; }
+.bkx-card { background: #fff; border: 1px solid #f0d3c6; border-radius: 0.8rem; padding: 0.7rem; }
+.bkx-pill { font-size: 0.7rem; background: #ffe4d8; color: #c4512c; padding: 0.1rem 0.4rem; border-radius: 999px; }
+
+/* 09 Customer portal — account home */
+.cpx { background: #eef5fb; color: #16324a; min-height: 560px; }
+.cpx-top { background: #1d4f7a; color: #fff; padding: 0.9rem 1rem; display: flex; justify-content: space-between; }
+.cpx-body { padding: 0.9rem; display: grid; gap: 0.75rem; }
+.cpx-hello { background: #fff; border-radius: 1rem; padding: 1rem; border: 1px solid #d5e4f0; }
+.cpx-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0.75rem; }
+.cpx-card { background: #fff; border-radius: 0.9rem; padding: 0.85rem; border: 1px solid #d5e4f0; }
+.cpx-card b { display: block; font-size: 1.2rem; }
+.cpx-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #eef3f8; font-size: 0.82rem; }
+
+/* 10 Business management — workspace overview */
+.bmx { background: #f5f7fb; color: #12203a; min-height: 560px; }
+.bmx-top { background: #002080; color: #fff; padding: 0.85rem 1rem; display: flex; justify-content: space-between; }
+.bmx-body { padding: 0.85rem; display: grid; gap: 0.7rem; }
+.bmx-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+.bmx-kpi { background: #fff; border: 1px solid #d9e1ef; border-radius: 0.7rem; padding: 0.65rem; }
+.bmx-kpi b { display: block; font-size: 1.15rem; color: #002080; }
+.bmx-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0.7rem; }
+.bmx-panel { background: #fff; border: 1px solid #d9e1ef; border-radius: 0.8rem; padding: 0.75rem; }
+.bmx-task { display: flex; justify-content: space-between; padding: 0.38rem 0; border-bottom: 1px solid #eef2f8; font-size: 0.82rem; }
+
+/* 11 Taxi — distinctive yellow/black mobility identity */
+.txx { background: #111; color: #f5f5f5; min-height: 280px; }
+.txx-admin { display: grid; grid-template-columns: 180px 1fr; min-height: 420px; }
+.txx-side { background: #1a1a1a; padding: 0.8rem; border-right: 3px solid #f5c518; }
+.txx-side strong { color: #f5c518; display: block; margin-bottom: 0.8rem; }
+.txx-side span { display: block; padding: 0.35rem 0; font-size: 0.8rem; color: #d4d4d4; }
+.txx-main { padding: 0.8rem; display: grid; gap: 0.6rem; }
+.txx-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+.txx-kpi { background: #1f1f1f; border: 1px solid #333; padding: 0.55rem; }
+.txx-kpi b { color: #f5c518; display: block; }
+.txx-map {
+  min-height: 220px; position: relative; border: 1px solid #333;
+  background: linear-gradient(160deg, #1b1b1b, #2a2a2a);
+}
+.txx-car { position: absolute; width: 10px; height: 10px; background: #f5c518; border-radius: 2px; }
+.txx-app { background: #111; color: #fff; min-height: 460px; padding: 0.8rem; }
+.txx-app h4 { color: #f5c518; margin: 0 0 0.6rem; }
+.txx-fare { background: #1c1c1c; border: 1px solid #333; padding: 0.7rem; margin: 0.5rem 0; }
+.txx-btn { display: block; text-align: center; background: #f5c518; color: #111; font-weight: 800; padding: 0.55rem; margin-top: 0.6rem; }
+.txx-driver .txx-btn { background: #fff; }
+
+@media (max-width: 900px) {
+  .lgx, .hcx-body, .gvx-body, .txx-admin, .lgx-board, .hcx-grid, .fnx-grid, .gvx-cols, .anx-grid, .bkx-body, .cpx-grid, .bmx-grid, .erx-grid {
+    grid-template-columns: 1fr;
+  }
+  .lgx-kpis, .hcx-cards, .fnx-kpis, .gvx-stats, .anx-kpis, .bmx-kpis, .txx-kpis, .erx-mods {
+    grid-template-columns: 1fr 1fr;
+  }
+}

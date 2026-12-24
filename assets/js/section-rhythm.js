@@ -48,6 +48,8 @@
     if (body.classList.contains('wds-collection') || body.dataset.wdsManaged === '1') return true;
     const path = (location.pathname || '').replace(/\\/g, '/').toLowerCase();
     if (path.includes('/dashboards/')) return true;
+    if (path.includes('/pages/portfolio/')) return true;
+    if (body.classList.contains('pf-page')) return true;
     if (path.includes('/pages/gas/')) return true;
     if (path.includes('/saas/login') || path.includes('/saas/register')) return true;
     if (body.classList.contains('gbp-pricing')) return true;

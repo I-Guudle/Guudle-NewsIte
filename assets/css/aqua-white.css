@@ -70,6 +70,17 @@
 .guudle-site .lm-hero h1,
 .guudle-site .cma-cta-band h2,
 .guudle-site .ind-hero h1,
+.guudle-site.pf-page main > section.pf-hero,
+.guudle-site.pf-page .pf-hero {
+  background: #071629 !important;
+  color: #ffffff;
+}
+.guudle-site.pf-page .pf-hero::before {
+  display: none !important;
+}
+.guudle-site .pf-hero h1,
+.guudle-site .pf-hero h2,
+.guudle-site .pf-cta h2,
 .guudle-site .csd-hero h1,
 .guudle-site .csd-hero h2,
 .guudle-site .gv-band--image h2,
@@ -78,9 +89,48 @@
   -webkit-text-fill-color: #ffffff !important;
 }
 .guudle-site .csd-hero p,
-.guudle-site .csd-hero a:not(.ow-btn) {
+.guudle-site .csd-hero a:not(.ow-btn),
+.guudle-site .pf-hero p,
+.guudle-site .pf-hero a:not(.ow-btn),
+.guudle-site .pf-cta p {
   color: #ffffff !important;
 }
+.guudle-site .dash,
+.guudle-site .dash p,
+.guudle-site .dash li,
+.guudle-site .dash span,
+.guudle-site .dash strong,
+.guudle-site .dash a,
+.guudle-site .txx-app,
+.guudle-site .txx-app p {
+  color: inherit;
+}
+.guudle-site .dash h1,
+.guudle-site .dash h2,
+.guudle-site .dash h3,
+.guudle-site .dash h4,
+.guudle-site .txx-app h4 {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+.guudle-site .lgx,
+.guudle-site .lgx p,
+.guudle-site .lgx a { color: #dbe7f5 !important; -webkit-text-fill-color: #dbe7f5 !important; }
+.guudle-site .lgx-side a.is-on { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+.guudle-site .lgx-brand { color: #f5b942 !important; -webkit-text-fill-color: #f5b942 !important; }
+.guudle-site .fnx,
+.guudle-site .fnx p { color: #efe6d6; }
+.guudle-site .erx,
+.guudle-site .erx p { color: #d7deea; }
+.guudle-site .anx,
+.guudle-site .anx p,
+.guudle-site .anx strong { color: #e8ecff; }
+.guudle-site .txx,
+.guudle-site .txx p,
+.guudle-site .txx-app,
+.guudle-site .txx-app p { color: #f5f5f5; }
+.guudle-site .txx-app h4,
+.guudle-site .txx-side strong { color: #f5c518 !important; -webkit-text-fill-color: #f5c518 !important; }
 .guudle-site .csd-hero .ow-btn--ghost {
   color: #002080 !important;
   -webkit-text-fill-color: #002080 !important;

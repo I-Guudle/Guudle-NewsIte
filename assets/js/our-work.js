@@ -38,6 +38,7 @@
   }
 
   function caseHref(p) {
+    if (p && p.showcasePath) return p.showcasePath;
     return `${CASE_BASE}${encodeURIComponent(p.id)}.html`;
   }
 
@@ -561,7 +562,9 @@
       itemListElement: items.map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: `https://guudle.com/pages/case-studies/${p.id}.html`,
+        url: p.showcasePath
+          ? `https://guudle.com/pages/${p.showcasePath}`
+          : `https://guudle.com/pages/case-studies/${p.id}.html`,
         name: p.title,
         description: p.summary,
       })),
