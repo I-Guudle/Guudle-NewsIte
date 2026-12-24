@@ -39,12 +39,14 @@
   <link rel="stylesheet" href="assets/css/home-navy.css">
   <link rel="stylesheet" href="assets/css/partnerships.css">
   <link rel="stylesheet" href="assets/css/ai-advisor.css">
-  <link rel="stylesheet" href="assets/css/expertise.css">
+  <link rel="stylesheet" href="assets/css/expertise.css?v=oxp2">
                           <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site-unified.css">
   <link rel="stylesheet" href="assets/css/hero-showcase.css">
   <link rel="stylesheet" href="assets/css/guudle-platform.css">
   <link rel="stylesheet" href="assets/css/guudle-solutions.css">
+  <link rel="stylesheet" href="assets/css/ai-innovation-hub.css">
+  <link rel="stylesheet" href="assets/css/extended-services.css">
 </head>
 <body class="home-saas home-premium home-navy-refined antialiased overflow-x-hidden guudle-site">
 
@@ -187,15 +189,15 @@
       <svg class="hs-hero__shape hs-hero__shape--torus" viewBox="0 0 88 88" aria-hidden="true">
         <defs>
           <linearGradient id="hsTorus" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7c3aed"/>
-            <stop offset="45%" stop-color="#FFFFFF"/>
-            <stop offset="100%" stop-color="#fb7185"/>
+            <stop offset="0%" stop-color="#00AEEF"/>
+            <stop offset="55%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#002080"/>
           </linearGradient>
         </defs>
         <ellipse cx="44" cy="44" rx="30" ry="18" fill="none" stroke="url(#hsTorus)" stroke-width="12"/>
       </svg>
       <svg class="hs-hero__shape hs-hero__shape--spiral" viewBox="0 0 78 78" aria-hidden="true">
-        <path d="M39 8c16 6 28 22 22 36-5 12-22 14-30 6-7-7-4-18 6-22 8-3 16 2 16 10 0 7-8 10-13 6" fill="none" stroke="#7c3aed" stroke-width="8" stroke-linecap="round"/>
+        <path d="M39 8c16 6 28 22 22 36-5 12-22 14-30 6-7-7-4-18 6-22 8-3 16 2 16 10 0 7-8 10-13 6" fill="none" stroke="#0096d6" stroke-width="8" stroke-linecap="round"/>
       </svg>
 
       <div class="hs-hero__inner">
@@ -211,22 +213,19 @@
           </a>
         </div>
 
-        <div class="hs-hero__stage" data-hs-carousel>
-          <div class="hs-hero__frame" role="region" aria-roledescription="carousel" aria-label="Solution previews">
-            <div class="hs-hero__slides">
-              <article class="hs-slide hs-slide--photo is-active" data-hs-slide aria-hidden="false">
-                <img src="dashboards/GUUDLE-DEMAND.jpg" alt="GUUDLE demand and project delivery dashboard">
-              </article>
-              <article class="hs-slide hs-slide--photo" data-hs-slide aria-hidden="true">
-                <img src="dashboards/GUUDLE-RENTAL.jpg" alt="GUUDLE car rental performance dashboard">
-              </article>
-              <article class="hs-slide hs-slide--photo" data-hs-slide aria-hidden="true">
-                <img src="dashboards/GUUDLE-DASH-01.jpg" alt="GUUDLE healthcare care dashboard">
-              </article>
-              <article class="hs-slide hs-slide--photo" data-hs-slide aria-hidden="true">
-                <img src="dashboards/GUUDLE-BILLING_APP.jpg" alt="GUUDLE invoice and billing dashboard">
-              </article>
+        <div class="hs-hero__stage hs-hero__stage--live">
+          <div class="hs-hero__frame hs-hero__frame--live">
+            <div class="hs-hero__livebar">
+              <span class="hs-hero__livedot" aria-hidden="true"></span>
+              <span>Live Sales dashboard</span>
+              <a href="dashboards/sales-live.html" target="_blank" rel="noopener">Open full view</a>
             </div>
+            <iframe
+              class="hs-hero__liveframe"
+              src="dashboards/sales-live.html"
+              title="Live GUUDLE Sales dashboard preview"
+              loading="lazy"
+            ></iframe>
           </div>
 
           <div class="hs-hero__seal" aria-hidden="true">
@@ -239,13 +238,6 @@
               </text>
             </svg>
             <span class="hs-hero__seal-core"><i class="fas fa-star"></i></span>
-          </div>
-
-          <div class="hs-hero__dots" role="tablist" aria-label="Preview slides">
-            <button type="button" class="hs-hero__dot is-active" data-hs-dot="0" aria-label="Show demand dashboard preview"></button>
-            <button type="button" class="hs-hero__dot" data-hs-dot="1" aria-label="Show rental dashboard preview"></button>
-            <button type="button" class="hs-hero__dot" data-hs-dot="2" aria-label="Show healthcare dashboard preview"></button>
-            <button type="button" class="hs-hero__dot" data-hs-dot="3" aria-label="Show billing dashboard preview"></button>
           </div>
         </div>
       </div>
@@ -340,71 +332,65 @@
             </div>
 
             <!-- AI Innovation Hub -->
-            <div class="aix-hub" data-aos="fade-up">
-                <div class="aix-neo" aria-hidden="true"></div>
-                <div class="aix-grid-lines" aria-hidden="true"></div>
-                <div class="aix-hub__head">
-                    <span class="aix-hub__eyebrow"><i class="fas fa-lightbulb"></i> AI Innovation Hub</span>
-                    <h3 class="aix-hub__title">A High-End AI Lab for Your Enterprise</h3>
-                    <p class="aix-hub__tag">Tailored AI solutions for your business — engineered for precision, speed, and round-the-clock intelligence.</p>
-                </div>
-                <div class="aix-hub__grid3">
-                    <div class="aix-hub__item">
-                        <i class="fas fa-bullseye"></i>
-                        <h4>Precision Models</h4>
-                        <p>Fine-tuned, domain-specific models that deliver accurate, reliable outcomes.</p>
+            <div class="aih" id="ai-innovation-hub" data-aos="fade-up">
+                <div class="aih-lab">
+                    <div class="aih-lab__copy">
+                        <p class="aih-kicker"><i class="fas fa-lightbulb" aria-hidden="true"></i> AI Innovation Hub</p>
+                        <h3 class="aih-title">A High-End AI Lab for Your Enterprise</h3>
+                        <p class="aih-lead">Tailored AI solutions for your business — engineered for precision, speed, and round-the-clock intelligence.</p>
+                        <a href="pages/services/ai.html" class="aih-btn aih-btn--navy">Learn More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
-                    <div class="aix-hub__item">
-                        <i class="fas fa-bolt"></i>
-                        <h4>Rapid Processing</h4>
-                        <p>High-throughput inference and pipelines optimized for real-time performance.</p>
+                    <div class="aih-pillars">
+                        <article class="aih-pillar">
+                            <span class="aih-pillar__icon" aria-hidden="true"><i class="fas fa-bullseye"></i></span>
+                            <h4>Precision Models</h4>
+                            <p>Fine-tuned, domain-specific models that deliver accurate, reliable outcomes.</p>
+                        </article>
+                        <article class="aih-pillar">
+                            <span class="aih-pillar__icon" aria-hidden="true"><i class="fas fa-bolt"></i></span>
+                            <h4>Rapid Processing</h4>
+                            <p>High-throughput inference and pipelines optimized for real-time performance.</p>
+                        </article>
+                        <article class="aih-pillar">
+                            <span class="aih-pillar__icon" aria-hidden="true"><i class="fas fa-clock"></i></span>
+                            <h4>Always Available</h4>
+                            <p>24/7 intelligent systems with continuous monitoring and zero downtime.</p>
+                        </article>
                     </div>
-                    <div class="aix-hub__item">
-                        <i class="fas fa-clock"></i>
-                        <h4>Always Available</h4>
-                        <p>24/7 intelligent systems with continuous monitoring and zero downtime.</p>
-                    </div>
-                </div>
-                <a href="pages/services/ai.html" class="aix-hub__cta">Learn More <i class="fas fa-arrow-right"></i></a>
-            </div>
-
-            <!-- Additional AI Capabilities + CTA — dark navy glow -->
-            <div class="aix-glow-panel">
-                <div class="aix-glow-panel__neo" aria-hidden="true"></div>
-                <div class="aix-grid-lines" aria-hidden="true"></div>
-
-                <h3 class="aix-glow-panel__title" data-aos="fade-up">Additional AI Capabilities</h3>
-                <div class="aix-sec-grid" data-aos="fade-up" data-aos-delay="100">
-                    <a href="pages/services/ai.html" class="aix-sec" aria-label="AI Automation">
-                        <div class="aix-sec__icon"><i class="fas fa-gears"></i></div>
-                        <h4>AI Automation</h4>
-                        <div class="aix-sec__reveal"><p>Intelligent process automation that removes manual effort and scales operations.</p></div>
-                    </a>
-                    <a href="pages/services/ai.html" class="aix-sec" aria-label="AI Security">
-                        <div class="aix-sec__icon"><i class="fas fa-shield-halved"></i></div>
-                        <h4>AI Security</h4>
-                        <div class="aix-sec__reveal"><p>Fraud detection &amp; anomaly prevention that protects users and data in real time.</p></div>
-                    </a>
-                    <a href="pages/services/ai.html" class="aix-sec" aria-label="AI Assistants">
-                        <div class="aix-sec__icon"><i class="fas fa-headset"></i></div>
-                        <h4>AI Assistants</h4>
-                        <div class="aix-sec__reveal"><p>Virtual assistants &amp; conversational bots that engage customers 24/7.</p></div>
-                    </a>
-                    <a href="pages/services/ai.html" class="aix-sec" aria-label="AI Analytics">
-                        <div class="aix-sec__icon"><i class="fas fa-magnifying-glass-chart"></i></div>
-                        <h4>AI Analytics</h4>
-                        <div class="aix-sec__reveal"><p>Advanced insights and data intelligence that turn raw data into decisions.</p></div>
-                    </a>
                 </div>
 
-                <!-- Conversion CTA -->
-                <div class="aix-cta aix-cta--panel" data-aos="fade-up">
-                    <div class="aix-cta__bg" aria-hidden="true"></div>
-                    <h3 class="aix-cta__title">Ready to Unlock the Power of AI?</h3>
-                    <p class="aix-cta__sub">Transform your operations, scale intelligently, and stay ahead of the competition with enterprise-grade AI built around your goals.</p>
-                    <div class="aix-cta__btns">
-                        <a href="pages/services/ai.html" class="aix-cta__primary">Explore AI Services <i class="fas fa-arrow-right"></i></a>
-                        <a href="pages/contact.html" class="aix-cta__ghost">Get Started Today <i class="fas fa-rocket"></i></a>
+                <div class="aih-caps">
+                    <h3 class="aih-caps__title">Additional AI Capabilities</h3>
+                    <div class="aih-caps__grid">
+                        <a href="pages/services/ai-automation.html" class="aih-cap">
+                            <span class="aih-cap__icon" aria-hidden="true"><i class="fas fa-gears"></i></span>
+                            <h4>AI Automation</h4>
+                            <p>Intelligent process automation that removes manual effort and scales operations.</p>
+                        </a>
+                        <a href="pages/services/ai.html" class="aih-cap">
+                            <span class="aih-cap__icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
+                            <h4>AI Security</h4>
+                            <p>Fraud detection and anomaly prevention that protects users and data in real time.</p>
+                        </a>
+                        <a href="pages/services/ai-chatbots.html" class="aih-cap">
+                            <span class="aih-cap__icon" aria-hidden="true"><i class="fas fa-headset"></i></span>
+                            <h4>AI Assistants</h4>
+                            <p>Virtual assistants and conversational bots that engage customers 24/7.</p>
+                        </a>
+                        <a href="pages/services/ai.html" class="aih-cap">
+                            <span class="aih-cap__icon" aria-hidden="true"><i class="fas fa-magnifying-glass-chart"></i></span>
+                            <h4>AI Analytics</h4>
+                            <p>Advanced insights and data intelligence that turn raw data into decisions.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="aih-cta">
+                    <h3 class="aih-cta__title">Ready to Unlock the Power of AI?</h3>
+                    <p class="aih-cta__sub">Transform your operations, scale intelligently, and stay ahead of the competition with enterprise-grade AI built around your goals.</p>
+                    <div class="aih-cta__btns">
+                        <a href="pages/services/ai.html" class="aih-btn aih-btn--light">Explore AI Services <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="pages/contact.html" class="aih-btn aih-btn--ghost">Get Started Today</a>
                     </div>
                 </div>
             </div>
@@ -413,8 +399,9 @@
 
 <section class="oxp" id="services" aria-labelledby="services-heading">
         <div class="oxp__wrap">
+            <div class="oxp__panel">
             <header class="oxp__intro">
-                <p class="oxp__eyebrow">Our Expertise</p>
+                <p class="oxp__eyebrow"><i class="fas fa-layer-group" aria-hidden="true"></i> Our Expertise</p>
                 <h2 id="services-heading" class="font-display oxp__title">Building Digital Products That Scale Businesses</h2>
                 <p class="oxp__lead">From high-performance websites to enterprise SaaS platforms, we design and develop custom digital solutions that drive growth, streamline operations, and create exceptional user experiences.</p>
             </header>
@@ -422,8 +409,8 @@
             <div class="oxp__grid">
                 <article class="oxp__card">
                     <div class="oxp__card-top">
-                        <span class="oxp__num">01</span>
                         <span class="oxp__icon" aria-hidden="true"><i class="fas fa-display"></i></span>
+                        <span class="oxp__num">01</span>
                     </div>
                     <h3 class="font-display">Web Development</h3>
                     <p>Crafting modern, responsive, and visually engaging websites that elevate your brand and convert visitors into customers. Every website is optimized for speed, accessibility, SEO, and long-term scalability.</p>
@@ -432,8 +419,8 @@
 
                 <article class="oxp__card">
                     <div class="oxp__card-top">
+                        <span class="oxp__icon" aria-hidden="true"><i class="fas fa-window-restore"></i></span>
                         <span class="oxp__num">02</span>
-                        <span class="oxp__icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
                     </div>
                     <h3 class="font-display">Web Application Development</h3>
                     <p>Building powerful web applications that solve complex business challenges through secure architecture, scalable infrastructure, and seamless user experiences.</p>
@@ -442,8 +429,8 @@
 
                 <article class="oxp__card">
                     <div class="oxp__card-top">
-                        <span class="oxp__num">03</span>
                         <span class="oxp__icon" aria-hidden="true"><i class="fas fa-cart-shopping"></i></span>
+                        <span class="oxp__num">03</span>
                     </div>
                     <h3 class="font-display">eCommerce Development</h3>
                     <p>Developing high-converting online stores and digital commerce platforms designed to maximize revenue, enhance customer engagement, and support business growth.</p>
@@ -452,8 +439,8 @@
 
                 <article class="oxp__card">
                     <div class="oxp__card-top">
-                        <span class="oxp__num">04</span>
                         <span class="oxp__icon" aria-hidden="true"><i class="fas fa-laptop-code"></i></span>
+                        <span class="oxp__num">04</span>
                     </div>
                     <h3 class="font-display">Software Development</h3>
                     <p>Creating tailored software solutions that automate processes, improve efficiency, and empower organizations with reliable and scalable technology.</p>
@@ -462,8 +449,8 @@
 
                 <article class="oxp__card">
                     <div class="oxp__card-top">
-                        <span class="oxp__num">05</span>
                         <span class="oxp__icon" aria-hidden="true"><i class="fas fa-cloud"></i></span>
+                        <span class="oxp__num">05</span>
                     </div>
                     <h3 class="font-display">SaaS Development</h3>
                     <p>Designing and developing secure, scalable Software-as-a-Service platforms built for recurring revenue, customer growth, and long-term success.</p>
@@ -478,6 +465,7 @@
                     <a class="oxp__btn oxp__btn--primary" href="pages/contact.html">Start Your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     <a class="oxp__btn oxp__btn--ghost" href="pages/contact.html">Schedule a Free Consultation <i class="fas fa-calendar-check" aria-hidden="true"></i></a>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -578,31 +566,28 @@
             </div>
 
             <!-- Extended Services — Enterprise Maintenance & Support -->
-            <div class="mob-maint" data-aos="fade-up">
-                <div class="mob-maint__head">
-                    <div class="mob-maint__icon"><i class="fas fa-headset"></i></div>
-                    <div>
-                        <span class="mob-maint__eyebrow">Extended Services</span>
-                        <h3 class="mob-maint__title">App Maintenance &amp; Support</h3>
-                        <p class="mob-maint__lead">Launch is just the beginning. Our enterprise support keeps your app secure, fast, and evolving with proactive monitoring and continuous improvement.</p>
-                    </div>
-                </div>
-                <div class="mob-maint__grid">
-                    <div class="mob-maint__item">
-                        <i class="fas fa-arrows-rotate"></i>
+            <div class="exts" id="extended-services" data-aos="fade-up">
+                <header class="exts__head">
+                    <p class="exts__eyebrow"><i class="fas fa-headset" aria-hidden="true"></i> Extended Services</p>
+                    <h3 class="exts__title">App Maintenance &amp; Support</h3>
+                    <p class="exts__lead">Launch is just the beginning. Our enterprise support keeps your app secure, fast, and evolving with proactive monitoring and continuous improvement.</p>
+                </header>
+                <div class="exts__grid">
+                    <article class="exts-card">
+                        <span class="exts-card__icon" aria-hidden="true"><i class="fas fa-arrows-rotate"></i></span>
                         <h4>Regular Updates &amp; Feature Releases</h4>
                         <p>Scheduled releases, OS compatibility, and new features that keep your product ahead.</p>
-                    </div>
-                    <div class="mob-maint__item">
-                        <i class="fas fa-shield-halved"></i>
+                    </article>
+                    <article class="exts-card">
+                        <span class="exts-card__icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
                         <h4>Bug Fixes &amp; Security Patches</h4>
                         <p>Rapid issue resolution and proactive security patching to protect your users and data.</p>
-                    </div>
-                    <div class="mob-maint__item">
-                        <i class="fas fa-gauge-high"></i>
+                    </article>
+                    <article class="exts-card">
+                        <span class="exts-card__icon" aria-hidden="true"><i class="fas fa-gauge-high"></i></span>
                         <h4>Performance Monitoring &amp; Optimization</h4>
                         <p>Continuous monitoring, crash analytics, and tuning for speed, stability, and scale.</p>
-                    </div>
+                    </article>
                 </div>
             </div>
 
@@ -645,28 +630,6 @@
                 </ul>
             </div>
         </div>
-    </section>
-
-    <section class="home-hosting home-parallax-immersive home-parallax-immersive--v2 guudle-parallax-section" id="web-hosting" data-home-parallax-section data-parallax-scale="1" aria-labelledby="home-hosting-heading">
-      <div class="home-parallax-immersive__media" aria-hidden="true">
-        <div class="home-parallax-immersive__bg guudle-parallax-layer" style="background-image:url('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=2000&q=80')" role="img" aria-label="Network servers in a hosting data center"></div>
-      </div>
-      <div class="home-parallax-immersive__overlay" aria-hidden="true"></div>
-      <div class="home-parallax-immersive__glow home-parallax-immersive__glow--1" aria-hidden="true"></div>
-      <div class="home-parallax-immersive__glow home-parallax-immersive__glow--2" aria-hidden="true"></div>
-      <div class="home-parallax-immersive__content max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-        <div class="home-parallax-immersive__card" data-aos="fade-up">
-          <span class="home-parallax-immersive__eyebrow">
-            <i class="fas fa-server" aria-hidden="true"></i> Hosting Solutions
-          </span>
-          <h2 id="home-hosting-heading" class="font-display home-parallax-immersive__title">Looking for reliable web hosting for your website or business?</h2>
-          <a class="home-hosting__btn" href="https://my.hosting.com/aff/fbbb043d880db0cddf93d18e2bf6ddb818b0bed3" target="_blank" rel="noopener noreferrer" aria-label="Get Web Hosting (opens in a new tab)">
-            <i class="fas fa-server" aria-hidden="true"></i>
-            <span>Get Web Hosting</span>
-            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
     </section>
 
     <!-- AI-Powered Advisor -->

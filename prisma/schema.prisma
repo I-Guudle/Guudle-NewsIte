@@ -1,0 +1,1506 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  STAFF
+  CLIENT
+}
+
+enum AccessRole {
+  SUPER_ADMIN
+  SYSTEM_ADMINISTRATOR
+  OPERATIONS_MANAGER
+  PROJECT_MANAGER
+  FINANCE_MANAGER
+  FINANCE_STAFF
+  SALES_MANAGER
+  SUPPORT_AGENT
+  DELIVERY_STAFF
+  CLIENT_OWNER
+  CLIENT_ADMIN
+  CLIENT_PROJECT_MEMBER
+  CLIENT_FINANCE
+  AUDITOR
+}
+
+enum OrgType {
+  INTERNAL
+  CLIENT
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  TRIAL
+  TERMINATED
+}
+
+enum ProjectStatus {
+  DRAFT
+  PLANNING
+  ACTIVE
+  ON_HOLD
+  IN_REVIEW
+  COMPLETED
+  CANCELLED
+  ARCHIVED
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  DONE
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  VOID
+  REFUNDED
+  UNCOLLECTIBLE
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  INCOMPLETE
+}
+
+enum ContractStatus {
+  DRAFT
+  ACTIVE
+  EXPIRED
+  TERMINATED
+}
+
+enum EnquiryKind {
+  CONTACT
+  QUOTE
+  CONSULTATION
+}
+
+enum BillingInterval {
+  MONTHLY
+  ANNUAL
+}
+
+enum PlanVisibility {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CatalogueStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum DemoAccessMode {
+  PUBLIC
+  SIGNED_IN
+  DISABLED
+}
+
+enum OpportunityKind {
+  CUSTOM_PROJECT
+  CUSTOM_SAAS
+}
+
+enum OpportunityStatus {
+  SUBMITTED
+  INITIAL_REVIEW
+  DISCOVERY
+  TECHNICAL_ASSESSMENT
+  PROPOSAL_PREPARATION
+  PROPOSAL_SENT
+  CLIENT_REVIEW
+  NEGOTIATION
+  APPROVED
+  CONTRACT_SIGNED
+  DEPOSIT_PENDING
+  PROJECT_SETUP
+  IN_DEVELOPMENT
+  TESTING
+  DEPLOYMENT
+  MAINTENANCE
+  REJECTED
+  CANCELLED
+  ON_HOLD
+}
+
+enum TimesheetStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+enum PricingModel {
+  ONE_TIME
+  RECURRING
+}
+
+enum CommercialApproach {
+  SUBSCRIPTION
+  USAGE
+  CUSTOM
+}
+
+enum MembershipRole {
+  OWNER
+  ADMIN
+  MEMBER
+  BILLING
+  VIEWER
+}
+
+enum MembershipStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+model Organization {
+  id            String             @id @default(cuid())
+  name          String
+  slug          String             @unique
+  type          OrgType
+  status        AccountStatus      @default(TRIAL)
+  suspensionReason String?
+  suspendedAt      DateTime?
+  terminatedAt     DateTime?
+  email         String?
+  phone         String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  users         User[]
+  client        Client?
+  projects      Project[]
+  invoices      Invoice[]
+  subscriptions Subscription[]
+  tickets       SupportTicket[]
+  contracts     Contract[]
+  documents     Document[]
+  payments      Payment[]
+  engagements   ServiceEngagement[]
+  orders        ClientOrder[]
+  notifications PortalNotification[]
+  memberships   OrganizationMembership[]
+  setting       OrganizationSetting?
+  tasks         Task[]
+  invitations   Invitation[]
+  timesheets    Timesheet[]
+  serviceInstances ServiceInstance[]
+  proposals     Proposal[]
+  estimates     Estimate[]
+  refunds       Refund[]
+  stripeCustomer StripeCustomerMapping?
+  activity      ActivityEvent[]
+  integrations  IntegrationConfiguration[]
+  roles         Role[]
+  opportunities CommercialOpportunity[]
+  paymentReminders PaymentReminder[]
+  serviceSuspensions ServiceSuspension[]
+  accountReviews AccountReview[]
+  terminationRequests TerminationRequest[]
+  lifecycleEvents AccountLifecycleEvent[]
+  notificationDeliveries NotificationDelivery[]
+  dataExports DataExportRequest[]
+  trialGrants TrialGrant[]
+  trialEvents TrialEvent[]
+
+  @@index([type, status])
+}
+
+model User {
+  id             String          @id @default(cuid())
+  email          String          @unique
+  name           String
+  passwordHash   String
+  role           UserRole
+  accessRole     AccessRole
+  status         AccountStatus   @default(ACTIVE)
+  title           String?
+  department      String?
+  emailVerifiedAt DateTime?
+  canViewTime     Boolean         @default(false)
+  organizationId  String
+  organization   Organization    @relation(fields: [organizationId], references: [id])
+  assignedTasks  Task[]          @relation("TaskAssignee")
+  createdTickets SupportTicket[] @relation("TicketAuthor")
+  comments       TicketComment[] @relation("CommentAuthor")
+  timeEntries    TimeEntry[]
+  documents        Document[]        @relation("DocumentUploader")
+  auditLogs        AuditLog[]
+  authTokens       AuthToken[]
+  managedClients   Client[]           @relation("AccountManager")
+  assignedTickets  SupportTicket[]    @relation("TicketAssignee")
+  projectMembers   ProjectMember[]
+  approvedTime     TimeEntry[]        @relation("TimeApprover")
+  taskComments     TaskComment[]
+  approvedContracts Contract[]       @relation("ContractApprover")
+  changeRequests   ChangeRequest[]    @relation("ChangeAuthor")
+  memberships      OrganizationMembership[]
+  identities       AuthIdentity[]
+  sessions         Session[]
+  invitationsSent  Invitation[]       @relation("InvitedBy")
+  timesheets       Timesheet[]        @relation("TimesheetOwner")
+  timesheetReviews TimesheetApproval[] @relation("TimesheetReviewer")
+  activity         ActivityEvent[]
+  mfaFactor        MfaFactor?
+  loginEvents      LoginEvent[]
+  salesOpportunities CommercialOpportunity[] @relation("OpportunitySales")
+  managedOpportunities CommercialOpportunity[] @relation("OpportunityManager")
+  recordedPayments Payment[] @relation("PaymentRecorder")
+  terminationRequests TerminationRequest[] @relation("TerminationRequester")
+  terminationApprovals TerminationApproval[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([organizationId, role])
+}
+
+model OrganizationMembership {
+  id             String           @id @default(cuid())
+  organizationId String
+  organization   Organization     @relation(fields: [organizationId], references: [id])
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role           MembershipRole
+  status         MembershipStatus @default(ACTIVE)
+  createdAt      DateTime         @default(now())
+
+  @@unique([organizationId, userId])
+  @@index([userId, status])
+}
+
+model OrganizationSetting {
+  organizationId String       @id
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  timezone       String       @default("Europe/London")
+  currency       String       @default("usd")
+  invoicePrefix  String       @default("INV")
+  customDomain   String?      @unique
+  updatedAt      DateTime     @updatedAt
+}
+
+model Client {
+  id             String       @id @default(cuid())
+  organizationId String       @unique
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  companyName    String
+  contactName    String
+  email          String
+  phone          String?
+  industry       String?
+  notes            String?
+  accountManagerId String?
+  accountManager   User?        @relation("AccountManager", fields: [accountManagerId], references: [id])
+  projects         Project[]
+  contracts        Contract[]
+  contacts         ClientContact[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model ServiceOffering {
+  id             String          @id @default(cuid())
+  name           String
+  slug           String          @unique
+  code           String?         @unique
+  category       String?
+  description    String
+  pricingModel   PricingModel    @default(RECURRING)
+  billingInterval BillingInterval @default(MONTHLY)
+  monthlyPrice   Decimal?        @db.Decimal(12, 2)
+  setupFee       Decimal?        @db.Decimal(12, 2)
+  deliveryNotes  String?
+  contractTerms  String?
+  active         Boolean         @default(true)
+  createdAt      DateTime        @default(now())
+  engagements    ServiceEngagement[]
+  projects       Project[]
+  servicePlans   ServicePlan[]
+  instances      ServiceInstance[]
+}
+
+model Product {
+  id           String       @id @default(cuid())
+  name         String
+  sku          String       @unique
+  category     String?
+  description  String
+  pricingModel PricingModel @default(ONE_TIME)
+  price        Decimal      @db.Decimal(12, 2)
+  active       Boolean      @default(true)
+  orders       ClientOrder[]
+  createdAt    DateTime     @default(now())
+}
+
+model Plan {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  description   String
+  priceMonthly    Decimal         @db.Decimal(12, 2)
+  priceAnnual     Decimal?        @db.Decimal(12, 2)
+  billingInterval BillingInterval @default(MONTHLY)
+  trialDays       Int             @default(0)
+  stripePriceId   String?         @unique
+  stripeAnnualPriceId String?     @unique
+  stripeProductId String?
+  currency        String          @default("usd")
+  productName     String?
+  seatLimit       Int?
+  storageMb       Int?
+  supportLevel    String?
+  setupFee        Decimal?        @db.Decimal(12, 2)
+  usageNotes      String?
+  cancellationPolicy String?
+  graceDays       Int             @default(7)
+  taxBps          Int             @default(0)
+  visibility      PlanVisibility  @default(PUBLISHED)
+  features        String[]
+  entitlements    String[]        @default([])
+  subscriptions   Subscription[]
+  pendingOn       Subscription[]  @relation("PendingPlan")
+  subscriptionItems SubscriptionItem[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model CatalogueApplication {
+  id                 String           @id @default(cuid())
+  slug               String           @unique
+  name               String
+  description        String
+  category           String
+  icon               String?
+  imageUrl           String?
+  features           String[]
+  entitlementKey     String           @unique
+  trialAvailable     Boolean          @default(true)
+  trialDays          Int              @default(7)
+  demoAvailable      Boolean          @default(true)
+  demoPath           String?
+  demoAccess         DemoAccessMode   @default(PUBLIC)
+  status             CatalogueStatus  @default(PUBLISHED)
+  requiredPermission String?
+  documentationUrl   String?
+  featured           Boolean          @default(false)
+  maintenance        Boolean          @default(false)
+  sortOrder          Int              @default(0)
+  trials             TrialGrant[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model TrialGrant {
+  id             String               @id @default(cuid())
+  organizationId String
+  organization   Organization         @relation(fields: [organizationId], references: [id])
+  applicationId  String
+  application    CatalogueApplication @relation(fields: [applicationId], references: [id])
+  subscriptionId String?
+  subscription   Subscription?        @relation(fields: [subscriptionId], references: [id])
+  email          String
+  startedAt      DateTime
+  endsAt         DateTime
+  convertedAt    DateTime?
+  createdAt      DateTime             @default(now())
+
+  @@unique([email, applicationId])
+  @@unique([organizationId, applicationId])
+  @@index([endsAt])
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  organizationId       String
+  organization         Organization       @relation(fields: [organizationId], references: [id])
+  planId               String
+  plan                 Plan               @relation(fields: [planId], references: [id])
+  pendingPlanId        String?
+  pendingPlan          Plan?              @relation("PendingPlan", fields: [pendingPlanId], references: [id])
+  pendingInterval      BillingInterval?
+  status               SubscriptionStatus
+  stripeCustomerId     String?
+  stripeSubscriptionId String?            @unique
+  billingInterval      BillingInterval    @default(MONTHLY)
+  currentPeriodEnd     DateTime?
+  canceledAt           DateTime?
+  graceUntil           DateTime?
+  cancellationRequestedAt DateTime?
+  trialStartedAt       DateTime?
+  trialEndsAt          DateTime?
+  convertedAt          DateTime?
+  items                SubscriptionItem[]
+  trialGrants          TrialGrant[]
+  trialEvents          TrialEvent[]
+  invoices             Invoice[]
+  suspensions          ServiceSuspension[]
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  @@index([organizationId, status])
+}
+
+model Project {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+  clientId       String?
+  client         Client?       @relation(fields: [clientId], references: [id])
+  name           String
+  description    String?
+  status         ProjectStatus @default(DRAFT)
+  budget         Decimal?      @db.Decimal(12, 2)
+  startDate      DateTime?
+  dueDate           DateTime?
+  serviceOfferingId String?
+  serviceOffering   ServiceOffering? @relation(fields: [serviceOfferingId], references: [id])
+  tasks             Task[]
+  timeEntries       TimeEntry[]
+  members           ProjectMember[]
+  milestones        Milestone[]
+  risks             ProjectRisk[]
+  changes           ChangeRequest[]
+  deliverables      Deliverable[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([organizationId, status])
+}
+
+model Task {
+  id          String     @id @default(cuid())
+  projectId      String
+  project        Project      @relation(fields: [projectId], references: [id])
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  title       String
+  description String?
+  status           TaskStatus     @default(TODO)
+  priority         TicketPriority @default(MEDIUM)
+  estimatedMinutes Int?
+  labels           String[]       @default([])
+  parentId         String?
+  parent           Task?          @relation("Subtasks", fields: [parentId], references: [id])
+  subtasks         Task[]         @relation("Subtasks")
+  assigneeId       String?
+  assignee         User?          @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  dueDate          DateTime?
+  blockedBy        TaskDependency[] @relation("BlockedTask")
+  blocking         TaskDependency[] @relation("BlockingTask")
+  clientVisible    Boolean        @default(false)
+  comments         TaskComment[]
+  attachments      TaskAttachment[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([projectId, status])
+  @@index([organizationId, status])
+}
+
+model TimeEntry {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  taskId           String?
+  minutes          Int
+  billable         Boolean         @default(true)
+  note             String?
+  workDate         DateTime        @default(now())
+  approvalStatus   TimesheetStatus @default(DRAFT)
+  approvedById     String?
+  approvedBy       User?           @relation("TimeApprover", fields: [approvedById], references: [id])
+  timesheetId      String?
+  timesheet        Timesheet?      @relation(fields: [timesheetId], references: [id], onDelete: SetNull)
+
+  @@index([projectId])
+  @@index([timesheetId])
+}
+
+model Invoice {
+  id              String        @id @default(cuid())
+  organizationId  String
+  organization    Organization  @relation(fields: [organizationId], references: [id])
+  number          String        @unique
+  status          InvoiceStatus @default(DRAFT)
+  currency        String        @default("usd")
+  subtotal        Decimal       @db.Decimal(12, 2)
+  tax             Decimal       @default(0) @db.Decimal(12, 2)
+  total           Decimal       @db.Decimal(12, 2)
+  dueDate         DateTime?
+  stripeInvoiceId String?       @unique
+  purpose         String        @default("STANDARD")
+  subscriptionId  String?
+  subscription    Subscription? @relation(fields: [subscriptionId], references: [id])
+  notes           String?
+  lines           InvoiceLine[]
+  payments        Payment[]
+  creditNotes     CreditNote[]
+  allocations     PaymentAllocation[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([organizationId, status])
+}
+
+model InvoiceLine {
+  id          String  @id @default(cuid())
+  invoiceId   String
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  description String
+  quantity    Int
+  unitAmount  Decimal @db.Decimal(12, 2)
+}
+
+model Payment {
+  id                      String        @id @default(cuid())
+  organizationId          String
+  organization            Organization  @relation(fields: [organizationId], references: [id])
+  invoiceId               String?
+  invoice                 Invoice?      @relation(fields: [invoiceId], references: [id])
+  amount                  Decimal       @db.Decimal(12, 2)
+  currency                String        @default("usd")
+  status                  PaymentStatus
+  stripePaymentIntentId   String?       @unique
+  stripeCheckoutSessionId String?       @unique
+  method                  String?
+  reference               String?
+  receivedOn              DateTime?
+  recordedById            String?
+  recordedBy              User?         @relation("PaymentRecorder", fields: [recordedById], references: [id])
+  allocations             PaymentAllocation[]
+  refunds                 Refund[]
+  createdAt               DateTime      @default(now())
+
+  @@index([organizationId, status])
+  @@index([invoiceId])
+}
+
+model Contract {
+  id             String         @id @default(cuid())
+  organizationId String
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  clientId       String?
+  client         Client?        @relation(fields: [clientId], references: [id])
+  title          String
+  status         ContractStatus @default(DRAFT)
+  value          Decimal        @db.Decimal(12, 2)
+  startsOn       DateTime?
+  endsOn         DateTime?
+  kind           String         @default("SERVICE_AGREEMENT")
+  clientVisible  Boolean        @default(false)
+  approvedAt     DateTime?
+  approvedById   String?
+  approvedBy     User?          @relation("ContractApprover", fields: [approvedById], references: [id])
+  createdAt      DateTime       @default(now())
+
+  @@index([organizationId])
+}
+
+model SupportTicket {
+  id             String         @id @default(cuid())
+  organizationId String
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  createdById    String
+  createdBy      User           @relation("TicketAuthor", fields: [createdById], references: [id])
+  subject        String
+  body           String
+  status         TicketStatus   @default(OPEN)
+  priority       TicketPriority @default(MEDIUM)
+  category       String         @default("GENERAL")
+  assigneeId     String?
+  assignee       User?          @relation("TicketAssignee", fields: [assigneeId], references: [id])
+  satisfaction   Int?
+  comments       TicketComment[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([organizationId, status])
+}
+
+model TicketComment {
+  id        String        @id @default(cuid())
+  ticketId  String
+  ticket    SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User          @relation("CommentAuthor", fields: [authorId], references: [id])
+  body      String
+  internal  Boolean       @default(false)
+  createdAt DateTime      @default(now())
+
+  @@index([ticketId])
+}
+
+model Document {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  name           String
+  storageKey     String
+  mimeType       String
+  sizeBytes      Int
+  kind           String       @default("FILE")
+  clientVisible  Boolean      @default(false)
+  version        Int          @default(1)
+  expiresOn      DateTime?
+  uploadedById   String
+  uploadedBy     User         @relation("DocumentUploader", fields: [uploadedById], references: [id])
+  taskAttachments TaskAttachment[]
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId])
+}
+
+model ContactEnquiry {
+  id          String      @id @default(cuid())
+  kind        EnquiryKind @default(CONTACT)
+  name        String
+  email       String
+  company     String?
+  phone       String?
+  serviceName String?
+  message     String
+  createdAt   DateTime    @default(now())
+
+  @@index([createdAt])
+  @@index([kind])
+}
+
+/// Secure token record. purpose PASSWORD_RESET is the password-reset token. purpose EMAIL_VERIFY is the email-verification token. Only the SHA-256 hash is stored.
+model AuthToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose   String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, purpose])
+}
+
+model ClientContact {
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  name      String
+  email     String?
+  phone     String?
+  role      String?
+  createdAt DateTime @default(now())
+
+  @@index([clientId])
+}
+
+model ProjectMember {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  role      String   @default("MEMBER")
+
+  @@unique([projectId, userId])
+}
+
+model Milestone {
+  id        String    @id @default(cuid())
+  projectId String
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  dueDate   DateTime?
+  completed Boolean   @default(false)
+
+  @@index([projectId])
+}
+
+model ProjectRisk {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  impact    String   @default("MEDIUM")
+  status    String   @default("OPEN")
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model ChangeRequest {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title         String
+  detail        String
+  status        String   @default("OPEN")
+  clientVisible Boolean  @default(true)
+  authorId      String?
+  author        User?    @relation("ChangeAuthor", fields: [authorId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model TaskDependency {
+  id            String @id @default(cuid())
+  taskId        String
+  task          Task   @relation("BlockedTask", fields: [taskId], references: [id], onDelete: Cascade)
+  dependsOnId   String
+  dependsOn     Task   @relation("BlockingTask", fields: [dependsOnId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, dependsOnId])
+}
+
+model ServiceEngagement {
+  id                String          @id @default(cuid())
+  organizationId    String
+  organization      Organization    @relation(fields: [organizationId], references: [id])
+  serviceOfferingId String
+  serviceOffering   ServiceOffering @relation(fields: [serviceOfferingId], references: [id])
+  status            String          @default("ACTIVE")
+  startedOn         DateTime        @default(now())
+  notes             String?
+
+  @@index([organizationId])
+}
+
+model CreditNote {
+  id        String   @id @default(cuid())
+  invoiceId String
+  invoice   Invoice  @relation(fields: [invoiceId], references: [id])
+  number    String   @unique
+  amount    Decimal  @db.Decimal(12, 2)
+  reason    String
+  createdAt DateTime @default(now())
+
+  @@index([invoiceId])
+}
+
+model DocumentGrant {
+  id         String    @id @default(cuid())
+  documentId String
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+model PlatformSetting {
+  id                  String   @id @default("platform")
+  retentionDays       Int      @default(365)
+  renewalReminderDays Int      @default(30)
+  notifyOnAssignment  Boolean  @default(true)
+  updatedAt           DateTime @updatedAt
+}
+
+model TaskComment {
+  id         String   @id @default(cuid())
+  taskId     String
+  task       Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id])
+  body       String
+  visibility String   @default("CLIENT")
+  createdAt  DateTime @default(now())
+
+  @@index([taskId])
+}
+
+model Deliverable {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  summary   String
+  status    String   @default("DRAFT")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([projectId, status])
+}
+
+model ClientOrder {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+  productId      String?
+  product        Product?      @relation(fields: [productId], references: [id])
+  title          String
+  quantity       Int           @default(1)
+  total          Decimal       @db.Decimal(12, 2)
+  status         String        @default("REQUESTED")
+  createdAt      DateTime      @default(now())
+
+  @@index([organizationId])
+}
+
+model PortalNotification {
+  id             String    @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  title          String
+  body           String
+  href           String?
+  readAt         DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([organizationId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id])
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, createdAt])
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+enum ProposalStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+}
+
+enum EstimateStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+enum RefundStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+enum WebhookEventStatus {
+  RECEIVED
+  PROCESSED
+  FAILED
+}
+
+model AuthIdentity {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider        String
+  providerSubject String
+  createdAt       DateTime @default(now())
+
+  @@unique([provider, providerSubject])
+  @@index([userId])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, expiresAt])
+}
+
+model MfaFactor {
+  userId       String   @id
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  secretCipher String
+  confirmed    Boolean  @default(false)
+  enabledAt    DateTime @default(now())
+}
+
+model LoginEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email     String
+  success   Boolean
+  ip        String
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+}
+
+model Role {
+  id             String           @id @default(cuid())
+  organizationId String?
+  organization   Organization?    @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  key            String
+  name           String
+  createdAt      DateTime         @default(now())
+  permissions    RolePermission[]
+
+  @@index([organizationId, key])
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  key         String           @unique
+  description String
+  roles       RolePermission[]
+}
+
+model RolePermission {
+  roleId       String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permissionId String
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model Invitation {
+  id             String           @id @default(cuid())
+  organizationId String
+  organization   Organization     @relation(fields: [organizationId], references: [id])
+  email          String
+  name           String
+  accessRole     AccessRole     @default(CLIENT_PROJECT_MEMBER)
+  membershipRole MembershipRole
+  tokenHash      String           @unique
+  status         InvitationStatus @default(PENDING)
+  invitedById    String
+  invitedBy      User             @relation("InvitedBy", fields: [invitedById], references: [id])
+  expiresAt      DateTime
+  acceptedAt     DateTime?
+  createdAt      DateTime         @default(now())
+
+  @@index([organizationId, email])
+}
+
+model TaskAttachment {
+  id         String   @id @default(cuid())
+  taskId     String
+  task       Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([taskId, documentId])
+}
+
+model Timesheet {
+  id             String           @id @default(cuid())
+  organizationId String
+  organization   Organization     @relation(fields: [organizationId], references: [id])
+  userId         String
+  user           User             @relation("TimesheetOwner", fields: [userId], references: [id])
+  periodStart    DateTime
+  periodEnd      DateTime
+  status         TimesheetStatus  @default(DRAFT)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  entries        TimeEntry[]
+  approvals      TimesheetApproval[]
+
+  @@index([organizationId, userId, periodStart])
+}
+
+model TimesheetApproval {
+  id          String          @id @default(cuid())
+  timesheetId String
+  timesheet   Timesheet       @relation(fields: [timesheetId], references: [id], onDelete: Cascade)
+  reviewerId  String
+  reviewer    User            @relation("TimesheetReviewer", fields: [reviewerId], references: [id])
+  decision    TimesheetStatus
+  note        String?
+  createdAt   DateTime        @default(now())
+
+  @@index([timesheetId])
+}
+
+model ServicePlan {
+  id                String          @id @default(cuid())
+  serviceOfferingId String
+  service           ServiceOffering @relation(fields: [serviceOfferingId], references: [id])
+  name              String
+  price             Decimal         @db.Decimal(12, 2)
+  billingInterval   BillingInterval @default(MONTHLY)
+  active            Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+  instances         ServiceInstance[]
+
+  @@unique([serviceOfferingId, name])
+}
+
+model ServiceInstance {
+  id                String          @id @default(cuid())
+  organizationId    String
+  organization      Organization    @relation(fields: [organizationId], references: [id])
+  serviceOfferingId String
+  service           ServiceOffering @relation(fields: [serviceOfferingId], references: [id])
+  servicePlanId     String?
+  servicePlan       ServicePlan?    @relation(fields: [servicePlanId], references: [id], onDelete: SetNull)
+  status            String          @default("ACTIVE")
+  startedOn         DateTime        @default(now())
+
+  @@index([organizationId, status])
+}
+
+enum TrialEventKind {
+  STARTED
+  EXPIRED
+  CONVERTED
+  CANCELLED
+}
+
+model TrialEvent {
+  id             String         @id @default(cuid())
+  organizationId String
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  subscriptionId String
+  subscription   Subscription   @relation(fields: [subscriptionId], references: [id])
+  kind           TrialEventKind
+  detail         String?
+  occurredAt     DateTime       @default(now())
+  createdAt      DateTime       @default(now())
+
+  @@unique([subscriptionId, kind])
+  @@index([organizationId, occurredAt])
+}
+
+model SubscriptionItem {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  planId         String
+  plan           Plan         @relation(fields: [planId], references: [id])
+  quantity       Int          @default(1)
+  unitAmount     Decimal      @db.Decimal(12, 2)
+  createdAt      DateTime     @default(now())
+
+  @@index([subscriptionId])
+}
+
+model Proposal {
+  id             String         @id @default(cuid())
+  organizationId String
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  title          String
+  status         ProposalStatus @default(DRAFT)
+  summary        String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  estimates      Estimate[]
+
+  @@index([organizationId, status])
+}
+
+model Estimate {
+  id             String         @id @default(cuid())
+  organizationId String
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  proposalId     String?
+  proposal       Proposal?      @relation(fields: [proposalId], references: [id], onDelete: SetNull)
+  number         String
+  status         EstimateStatus @default(DRAFT)
+  currency       String         @default("usd")
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  items          EstimateItem[]
+
+  @@unique([organizationId, number])
+  @@index([organizationId, status])
+}
+
+model EstimateItem {
+  id          String   @id @default(cuid())
+  estimateId  String
+  estimate    Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  description String
+  quantity    Int
+  unitAmount  Decimal  @db.Decimal(12, 2)
+}
+
+model PaymentAllocation {
+  id        String   @id @default(cuid())
+  paymentId String
+  payment   Payment  @relation(fields: [paymentId], references: [id])
+  invoiceId String
+  invoice   Invoice  @relation(fields: [invoiceId], references: [id])
+  amount    Decimal  @db.Decimal(12, 2)
+  createdAt DateTime @default(now())
+
+  @@index([paymentId])
+  @@index([invoiceId])
+}
+
+model Refund {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  paymentId      String
+  payment        Payment      @relation(fields: [paymentId], references: [id])
+  amount         Decimal      @db.Decimal(12, 2)
+  currency       String       @default("usd")
+  status         RefundStatus @default(PENDING)
+  stripeRefundId String?      @unique
+  reason         String?
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId])
+  @@index([paymentId])
+}
+
+model PaymentWebhookEvent {
+  id            String             @id @default(cuid())
+  stripeEventId String             @unique
+  type          String
+  status        WebhookEventStatus @default(RECEIVED)
+  detail        String?
+  processedAt   DateTime?
+  createdAt     DateTime           @default(now())
+
+  @@index([type, createdAt])
+}
+
+model StripeCustomerMapping {
+  id               String       @id @default(cuid())
+  organizationId   String       @unique
+  organization     Organization @relation(fields: [organizationId], references: [id])
+  stripeCustomerId String       @unique
+  createdAt        DateTime     @default(now())
+}
+
+model ActivityEvent {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  actorId        String?
+  actor          User?        @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action         String
+  entityType     String
+  entityId       String?
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId, createdAt])
+}
+
+model CommercialOpportunity {
+  id                String            @id @default(cuid())
+  organizationId    String?
+  organization      Organization?     @relation(fields: [organizationId], references: [id])
+  kind              OpportunityKind
+  status            OpportunityStatus @default(SUBMITTED)
+  title             String
+  companyName       String
+  contactName       String
+  email             String
+  phone             String?
+  industry          String?
+  category          String?
+  summary           String
+  requirements      String?
+  timeline          String?
+  budgetRange       String?
+  currency          String            @default("usd")
+  proposedPrice     Decimal?          @db.Decimal(12, 2)
+  taxBps            Int               @default(0)
+  discount          Decimal?          @db.Decimal(12, 2)
+  estimateValidUntil DateTime?
+  depositRequired   Decimal?          @db.Decimal(12, 2)
+  recurringFee      Decimal?          @db.Decimal(12, 2)
+  hostingFee        Decimal?          @db.Decimal(12, 2)
+  salesOwnerId      String?
+  salesOwner        User?             @relation("OpportunitySales", fields: [salesOwnerId], references: [id])
+  projectManagerId  String?
+  projectManager    User?             @relation("OpportunityManager", fields: [projectManagerId], references: [id])
+  projectId         String?
+  contractId        String?
+  clientApprovedAt  DateTime?
+  internalApprovedAt DateTime?
+  components        CommercialComponent[]
+  schedule          PaymentScheduleItem[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([status, createdAt])
+  @@index([organizationId])
+  @@index([kind])
+}
+
+model CommercialComponent {
+  id            String                @id @default(cuid())
+  opportunityId String
+  opportunity   CommercialOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  kind          String
+  description   String
+  amount        Decimal               @db.Decimal(12, 2)
+  billingInterval BillingInterval?
+  createdAt     DateTime              @default(now())
+
+  @@index([opportunityId])
+}
+
+model PaymentScheduleItem {
+  id            String                @id @default(cuid())
+  opportunityId String
+  opportunity   CommercialOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  kind          String                @default("MILESTONE")
+  label         String
+  amount        Decimal               @db.Decimal(12, 2)
+  dueOn         DateTime?
+  invoiceId     String?
+  status        String                @default("PENDING")
+  createdAt     DateTime              @default(now())
+
+  @@index([opportunityId, status])
+  @@index([invoiceId])
+}
+
+model BillingPolicy {
+  id                     String   @id @default("default")
+  reminderDaysBefore     Int      @default(3)
+  graceDays              Int      @default(7)
+  warningDays            Int      @default(2)
+  terminationNoticeDays  Int      @default(14)
+  suspendScope           String   @default("SUBSCRIPTION")
+  eligiblePurposes       String[] @default(["SUBSCRIPTION"])
+  requireWarning         Boolean  @default(true)
+  financialRetentionYears Int     @default(7)
+  customerDeletionAllowed Boolean @default(false)
+  updatedAt              DateTime @updatedAt
+}
+
+model ServiceSuspension {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+  subscriptionId String?
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id])
+  invoiceId      String?
+  scope          String        @default("SUBSCRIPTION")
+  status         String        @default("ACTIVE")
+  reason         String
+  effectiveAt    DateTime
+  liftedAt       DateTime?
+  actorId        String?
+  createdAt      DateTime      @default(now())
+
+  @@index([organizationId, status])
+  @@index([subscriptionId])
+}
+
+model AccountReview {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  kind           String
+  status         String       @default("OPEN")
+  reason         String
+  invoiceId      String?
+  subscriptionId String?
+  effectiveAt    DateTime?
+  requestedById  String?
+  decidedById    String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId, status])
+  @@index([kind, status])
+}
+
+model TerminationRequest {
+  id                     String       @id @default(cuid())
+  organizationId         String
+  organization           Organization @relation(fields: [organizationId], references: [id])
+  status                 String       @default("REQUESTED")
+  reason                 String
+  effectiveAt            DateTime?
+  noticeIssuedAt         DateTime?
+  requestedById          String?
+  requestedBy            User?        @relation("TerminationRequester", fields: [requestedById], references: [id])
+  policyVersion          String       @default("1")
+  contractsReviewed      Boolean      @default(false)
+  invoicesReviewed       Boolean      @default(false)
+  projectsReviewed       Boolean      @default(false)
+  deliverablesReviewed   Boolean      @default(false)
+  subscriptionsReviewed  Boolean      @default(false)
+  retentionReviewed      Boolean      @default(false)
+  dependenciesReviewed   Boolean      @default(false)
+  completedAt            DateTime?
+  retentionAppliedAt     DateTime?
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
+  approvals              TerminationApproval[]
+  exports                DataExportRequest[]
+
+  @@index([organizationId, status])
+}
+
+model TerminationApproval {
+  id                   String             @id @default(cuid())
+  terminationRequestId String
+  terminationRequest   TerminationRequest @relation(fields: [terminationRequestId], references: [id])
+  approverId           String
+  approver             User               @relation(fields: [approverId], references: [id])
+  decision             String
+  reason               String
+  createdAt            DateTime           @default(now())
+
+  @@unique([terminationRequestId, approverId])
+  @@index([terminationRequestId])
+}
+
+model DataExportRequest {
+  id                   String              @id @default(cuid())
+  organizationId       String
+  organization         Organization        @relation(fields: [organizationId], references: [id])
+  terminationRequestId String?
+  terminationRequest   TerminationRequest? @relation(fields: [terminationRequestId], references: [id])
+  status               String              @default("REQUESTED")
+  note                 String
+  requestedById        String?
+  fulfilledAt          DateTime?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  @@index([organizationId, status])
+}
+
+model AccountLifecycleEvent {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  kind           String
+  status         String
+  reason         String
+  subscriptionId String?
+  invoiceId      String?
+  actorId        String?
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId, createdAt])
+  @@index([kind, createdAt])
+}
+
+model NotificationDelivery {
+  id             String        @id @default(cuid())
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  kind           String
+  channel        String
+  dedupeKey      String        @unique
+  status         String        @default("RECORDED")
+  referenceType  String?
+  referenceId    String?
+  attemptCount   Int           @default(1)
+  detail         String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([organizationId, createdAt])
+  @@index([status, kind])
+}
+
+model PaymentReminder {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  invoiceId      String?
+  kind           String
+  channel        String       @default("record")
+  note           String
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId, createdAt])
+  @@index([invoiceId, kind])
+}
+
+model SolutionOffering {
+  id            String             @id @default(cuid())
+  slug          String             @unique
+  name          String
+  summary       String
+  approach      CommercialApproach
+  href          String
+  features      String[]
+  sortOrder     Int                @default(0)
+  published     Boolean            @default(true)
+  planSlug      String?
+  allowance     Int?
+  allowanceUnit String?
+  overageAmount Decimal?           @db.Decimal(12, 4)
+  currency      String             @default("gbp")
+  billingRule   String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model IntegrationConfiguration {
+  id                String       @id @default(cuid())
+  organizationId    String
+  organization      Organization @relation(fields: [organizationId], references: [id])
+  provider          String
+  enabled           Boolean      @default(false)
+  externalAccountId String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@unique([organizationId, provider])
+}

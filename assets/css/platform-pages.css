@@ -1,0 +1,368 @@
+/* Content under the shared homepage hero on the business platform pages.
+   The hero itself is styled by home.css, home-navy.css, and enterprise-system.css. */
+
+.platform-page .plat-section {
+  padding: 4.25rem 0;
+  background: #f7f9fc;
+}
+
+.platform-page .plat-section--white {
+  background: #ffffff;
+}
+
+.platform-page .plat-wrap {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.platform-page .plat-kicker {
+  margin: 0 0 0.45rem;
+  color: #0096d6 !important;
+  -webkit-text-fill-color: #0096d6 !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.platform-page .plat-section h2 {
+  margin: 0 0 0.75rem;
+  max-width: 22ch;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.platform-page .plat-lead {
+  max-width: 42rem;
+  margin: 0 0 1.75rem;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.platform-page .plat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.platform-page .plat-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.platform-page .plat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 1.25rem 1.2rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #1a3358;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 32, 128, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.platform-page a.plat-card:hover {
+  border-color: #0096d6;
+  box-shadow: 0 14px 32px rgba(0, 32, 128, 0.1);
+}
+
+.platform-page .plat-card h3 {
+  margin: 0;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  font-size: 1.05rem;
+}
+
+.platform-page .plat-card p,
+.platform-page .plat-card li {
+  margin: 0;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.platform-page .plat-card ul {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-page .plat-card li {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.28rem 0;
+}
+
+.platform-page .plat-card li i {
+  color: #0096d6;
+  margin-top: 0.2rem;
+}
+
+.platform-page .plat-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.platform-page .plat-flow a {
+  display: block;
+  padding: 1rem 1.05rem;
+  border-radius: 0.9rem;
+  background: #f7fbff;
+  border: 1px solid #d7e7f5;
+  text-decoration: none;
+}
+
+.platform-page .plat-flow strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+}
+
+.platform-page .plat-flow span {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.platform-page .plat-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  color: #4d6280;
+  font-size: 0.875rem;
+}
+
+.platform-page .plat-crumb a {
+  color: #002080;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.platform-page .plat-crumb a:hover {
+  text-decoration: underline;
+}
+
+.platform-page .plat-crumb [aria-current="page"] {
+  color: #334155;
+  font-weight: 600;
+}
+
+.platform-page .plat-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-page .plat-benefits li {
+  padding: 1.1rem 1.15rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #1a3358 !important;
+  -webkit-text-fill-color: #1a3358 !important;
+  line-height: 1.55;
+}
+
+.platform-page .plat-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: plat;
+}
+
+.platform-page .plat-steps li {
+  padding: 1.15rem 1.15rem 1.2rem;
+  border-radius: 1rem;
+  background: #f7fbff;
+  border: 1px solid #d7e7f5;
+  counter-increment: plat;
+}
+
+.platform-page .plat-steps li::before {
+  content: counter(plat, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #0096d6;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.platform-page .plat-steps strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+}
+
+.platform-page .plat-steps span,
+.platform-page .plat-faq p {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  line-height: 1.55;
+}
+
+.platform-page .plat-faq {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.platform-page .plat-faq details {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  padding: 0.15rem 1rem;
+}
+
+.platform-page .plat-faq summary {
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  font-weight: 700;
+}
+
+.platform-page .plat-faq details p {
+  margin: 0 0 0.9rem;
+}
+
+.platform-page .plat-cta {
+  padding: 4rem 0;
+  background: #f4f7fb;
+  border-top: 1px solid #e2e8f0;
+}
+
+.platform-page .plat-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 36rem;
+}
+
+.platform-page .plat-form .hero-contact-input {
+  width: 100%;
+  color: #10243f !important;
+  -webkit-text-fill-color: #10243f !important;
+  background: #f7fbff !important;
+}
+
+.home-saas.platform-page.guudle-site .plat-form button[type="submit"].hero-contact-submit,
+.home-saas.platform-page.guudle-site .plat-actions a.hero-cta-primary {
+  background: #002080 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #002080 !important;
+  border-radius: 999px;
+  min-height: 48px;
+  font-weight: 700;
+}
+
+.home-saas.platform-page.guudle-site .plat-form button[type="submit"].hero-contact-submit:hover,
+.home-saas.platform-page.guudle-site .plat-form button[type="submit"].hero-contact-submit:focus-visible,
+.home-saas.platform-page.guudle-site .plat-actions a.hero-cta-primary:hover,
+.home-saas.platform-page.guudle-site .plat-actions a.hero-cta-primary:focus-visible {
+  background: #001860 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #001860 !important;
+}
+
+.home-saas.platform-page.guudle-site .plat-actions a.hero-cta-secondary {
+  background: #ffffff !important;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  border: 1px solid #002080 !important;
+}
+
+.home-saas.platform-page.guudle-site .plat-actions a.hero-cta-secondary:hover,
+.home-saas.platform-page.guudle-site .plat-actions a.hero-cta-secondary:focus-visible {
+  background: #f4f7fb !important;
+  color: #001860 !important;
+  -webkit-text-fill-color: #001860 !important;
+}
+
+.platform-page .is-error {
+  border-color: #b42318 !important;
+}
+
+.platform-page .guudle-field-error {
+  display: block;
+  margin-top: 0.3rem;
+  color: #b42318 !important;
+  -webkit-text-fill-color: #b42318 !important;
+  font-size: 0.82rem;
+}
+
+.platform-page .plat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.platform-page .plat-actions .hero-cta-primary,
+.platform-page .plat-actions .hero-cta-secondary {
+  min-height: 46px;
+}
+
+.platform-page .gbp-subnav {
+  position: sticky;
+  top: var(--site-header-height, 7.5rem);
+  z-index: 30;
+  background: rgba(247, 249, 252, 0.96);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.platform-page .gbp-subnav a {
+  color: #1a3358 !important;
+  -webkit-text-fill-color: #1a3358 !important;
+}
+
+.platform-page .gbp-subnav a:hover,
+.platform-page .gbp-subnav a.is-active {
+  background: #002080 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+@media (max-width: 900px) {
+  .platform-page .plat-grid,
+  .platform-page .plat-grid--2,
+  .platform-page .plat-flow,
+  .platform-page .plat-benefits,
+  .platform-page .plat-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .platform-page .gbp-subnav {
+    position: static;
+  }
+
+  .platform-page .plat-actions .hero-cta-primary,
+  .platform-page .plat-actions .hero-cta-secondary {
+    width: 100%;
+  }
+}

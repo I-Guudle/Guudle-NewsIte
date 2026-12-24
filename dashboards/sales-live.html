@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUUDLE Sales Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/sales-live.css">
+</head>
+<body>
+  <div class="sl-app">
+    <aside class="sl-side" aria-label="Sales workspace">
+      <div class="sl-brand">
+        <span class="sl-brand-mark">G</span>
+        <div>
+          <strong>GUUDLE</strong>
+          <small>Sales workspace</small>
+        </div>
+      </div>
+      <nav class="sl-nav">
+        <a class="is-active" href="sales-live.html"><i class="fas fa-chart-line" aria-hidden="true"></i>Sales</a>
+        <a href="#pipeline"><i class="fas fa-filter" aria-hidden="true"></i>Deal pipeline</a>
+        <a href="#invoices"><i class="fas fa-file-invoice" aria-hidden="true"></i>Invoices</a>
+        <a href="#plans"><i class="fas fa-gem" aria-hidden="true"></i>Plans</a>
+        <a href="#analytics"><i class="fas fa-chart-pie" aria-hidden="true"></i>Analytics</a>
+      </nav>
+      <div class="sl-side-foot">October is 29% of the $980k target, $2.1k ahead of pace.</div>
+    </aside>
+
+    <div class="sl-main">
+      <header class="sl-top">
+        <div class="sl-search"><i class="fas fa-search" aria-hidden="true"></i> Search sales, invoices, accounts</div>
+        <div class="sl-top-user">
+          <span class="sl-avatar">JA</span>
+          <div>
+            <strong>John Armstrong</strong>
+            <small>Chief Technology Officer</small>
+          </div>
+        </div>
+      </header>
+
+      <main class="sl-page">
+        <header class="sl-head">
+          <div>
+            <h1>Sales</h1>
+            <p>How today is going, where October stands against target and what is selling.</p>
+          </div>
+          <div class="sl-actions">
+            <button type="button" class="sl-btn" data-sl-export><i class="fas fa-download" aria-hidden="true"></i> Export</button>
+            <a class="sl-btn sl-btn-primary" href="#pipeline"><i class="fas fa-table-columns" aria-hidden="true"></i> Deal pipeline</a>
+          </div>
+        </header>
+
+        <div class="sl-grid sl-grid-top">
+          <section class="sl-card" aria-labelledby="sl-goal-title">
+            <h2 id="sl-goal-title">October target</h2>
+            <p class="sl-desc">$980k to sell by October 31.</p>
+            <div class="sl-goal-gauge">
+              <canvas data-sl-chart="goal" role="img" aria-label="29% of the October target sold so far"></canvas>
+              <p class="sl-goal-center">
+                <span class="sl-goal-pct">29%</span>
+                <span class="sl-goal-of">$286.6k of $980k</span>
+              </p>
+            </div>
+            <div class="sl-pace-note">
+              <span class="sl-status sl-status-ok">$2.1k ahead of pace</span>
+              <p class="sl-desc">Needs $31.5k a day for the last 22 days.</p>
+            </div>
+          </section>
+
+          <div class="sl-tiles">
+            <article class="sl-card">
+              <div class="sl-tile-top">
+                <span class="sl-tile-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+                <h2>Today so far</h2>
+              </div>
+              <p class="sl-tile-value">$17.6k</p>
+              <p class="sl-tile-delta"><span class="sl-status sl-status-ok">10%</span> on last Friday</p>
+              <div class="sl-mini-chart">
+                <canvas data-sl-chart="today" role="img" aria-label="Sales today by hour, from $0 at 7:00 am to $17.6k at 10:40 am"></canvas>
+              </div>
+            </article>
+            <article class="sl-card">
+              <div class="sl-tile-top">
+                <span class="sl-tile-icon"><i class="fas fa-calendar-week" aria-hidden="true"></i></span>
+                <h2>This week</h2>
+              </div>
+              <p class="sl-tile-value">$178.9k</p>
+              <p class="sl-tile-delta"><span class="sl-status sl-status-ok">8%</span> on last week</p>
+              <div class="sl-mini-chart">
+                <canvas data-sl-chart="week" role="img" aria-label="Sales each day this week: Monday $39.4k, Tuesday $41.3k, Wednesday $40.2k, Thursday $40.4k, Friday $17.6k so far"></canvas>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <section class="sl-card" aria-labelledby="sl-pace-title">
+          <div class="sl-card-head">
+            <div>
+              <h2 id="sl-pace-title" data-sl-pace-title>October, day by day</h2>
+              <p class="sl-desc" data-sl-pace-desc>Sales each day, against the daily target and September.</p>
+            </div>
+            <div class="sl-seg" role="group" aria-label="Period">
+              <button type="button" class="is-active" data-sl-period="month">Month</button>
+              <button type="button" data-sl-period="year">Year</button>
+            </div>
+          </div>
+          <ul class="sl-key" aria-hidden="true">
+            <li><span class="sl-key-mark sl-key-actual"></span><span data-sl-key="actual">October</span></li>
+            <li><span class="sl-key-mark sl-key-target"></span>Target</li>
+            <li><span class="sl-key-mark sl-key-before"></span><span data-sl-key="before">September</span></li>
+          </ul>
+          <div class="sl-chart-pace">
+            <canvas data-sl-chart="pace" role="img" aria-label="October sales each day, against the daily target and September"></canvas>
+          </div>
+        </section>
+
+        <div class="sl-grid sl-two">
+          <section class="sl-card" aria-labelledby="sl-mix-title">
+            <div class="sl-card-head">
+              <div>
+                <h2 id="sl-mix-title">Where sales come from</h2>
+                <p class="sl-desc">October so far, split the way you choose.</p>
+              </div>
+              <div class="sl-seg" role="group" aria-label="Split sales by">
+                <button type="button" class="is-active" data-sl-split="line">Plan</button>
+                <button type="button" data-sl-split="region">Region</button>
+              </div>
+            </div>
+            <div class="sl-split">
+              <div class="sl-mix-ring">
+                <canvas data-sl-chart="mix" role="img" aria-label="October sales by plan"></canvas>
+                <p class="sl-mix-center">
+                  <span class="sl-mix-total">$286.6k</span>
+                  <span class="sl-mix-caption">October so far</span>
+                </p>
+              </div>
+              <ul class="sl-mix-list" data-sl-mix-list></ul>
+            </div>
+          </section>
+
+          <section class="sl-card" aria-labelledby="sl-ideas-title">
+            <div class="sl-card-head">
+              <div>
+                <h2 id="sl-ideas-title">AI Suggestions</h2>
+                <p class="sl-desc">From October so far.</p>
+              </div>
+            </div>
+            <ol class="sl-ideas">
+              <li class="sl-idea is-problem">
+                <span class="sl-idea-icon"><i class="fas fa-receipt" aria-hidden="true"></i></span>
+                <div>
+                  <p class="sl-idea-title">Chase Lumora AI's $500</p>
+                  <p class="sl-idea-why"><span class="sl-idea-kind">Problem</span>#471 still awaits payment.</p>
+                </div>
+                <button type="button" class="sl-idea-drop" data-sl-drop aria-label="Dismiss">×</button>
+              </li>
+              <li class="sl-idea is-problem">
+                <span class="sl-idea-icon"><i class="fas fa-calendar-week" aria-hidden="true"></i></span>
+                <div>
+                  <p class="sl-idea-title">Weekends sell half as much</p>
+                  <p class="sl-idea-why"><span class="sl-idea-kind">Problem</span>$18.4k a day, weekdays $38.7k.</p>
+                </div>
+                <button type="button" class="sl-idea-drop" data-sl-drop aria-label="Dismiss">×</button>
+              </li>
+              <li class="sl-idea">
+                <span class="sl-idea-icon"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i></span>
+                <div>
+                  <p class="sl-idea-title">September beat 2025 by 32%</p>
+                  <p class="sl-idea-why"><span class="sl-idea-kind">Working</span>$941k against $712k last year.</p>
+                </div>
+                <button type="button" class="sl-idea-drop" data-sl-drop aria-label="Dismiss">×</button>
+              </li>
+              <li class="sl-idea">
+                <span class="sl-idea-icon"><i class="fas fa-gem" aria-hidden="true"></i></span>
+                <div>
+                  <p class="sl-idea-title">Max plans lead October</p>
+                  <p class="sl-idea-why"><span class="sl-idea-kind">Working</span>$107.8k, 38% of sales so far.</p>
+                </div>
+                <button type="button" class="sl-idea-drop" data-sl-drop aria-label="Dismiss">×</button>
+              </li>
+            </ol>
+            <p class="sl-note">Suggestions change as the numbers do.</p>
+          </section>
+        </div>
+
+        <div class="sl-grid sl-two">
+          <section class="sl-card" id="plans" aria-labelledby="sl-top-title">
+            <h2 id="sl-top-title">Best sellers</h2>
+            <p class="sl-desc">What customers bought in October, by sales.</p>
+            <ol class="sl-rank">
+              <li class="sl-rank-row">
+                <span class="sl-rank-icon"><i class="fas fa-gem" aria-hidden="true"></i></span>
+                <span class="sl-rank-name">Max plan</span>
+                <span class="sl-rank-value">$107.8k</span>
+                <span class="sl-rank-bar"><span style="width:100%"></span></span>
+                <span class="sl-rank-meta">61 accounts, most on yearly billing</span>
+              </li>
+              <li class="sl-rank-row">
+                <span class="sl-rank-icon"><i class="fas fa-rocket" aria-hidden="true"></i></span>
+                <span class="sl-rank-name">Pro plan</span>
+                <span class="sl-rank-value">$88.3k</span>
+                <span class="sl-rank-bar"><span style="width:82%"></span></span>
+                <span class="sl-rank-meta">142 accounts</span>
+              </li>
+              <li class="sl-rank-row">
+                <span class="sl-rank-icon"><i class="fas fa-box" aria-hidden="true"></i></span>
+                <span class="sl-rank-name">Basic plan</span>
+                <span class="sl-rank-value">$48.3k</span>
+                <span class="sl-rank-bar"><span style="width:45%"></span></span>
+                <span class="sl-rank-meta">201 accounts</span>
+              </li>
+              <li class="sl-rank-row">
+                <span class="sl-rank-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+                <span class="sl-rank-name">Extra seats</span>
+                <span class="sl-rank-value">$18.4k</span>
+                <span class="sl-rank-bar"><span style="width:17%"></span></span>
+                <span class="sl-rank-meta">312 seats added to existing plans</span>
+              </li>
+            </ol>
+            <div class="sl-foot">
+              <p>2 more add-ons, $6.1k together.</p>
+            </div>
+          </section>
+
+          <section class="sl-card" id="invoices" aria-labelledby="sl-orders-title">
+            <h2 id="sl-orders-title">Latest purchases</h2>
+            <p class="sl-desc">The six newest of 28 purchases this month.</p>
+            <div class="sl-table-wrap">
+              <table class="sl-table">
+                <thead>
+                  <tr>
+                    <th>Purchase</th>
+                    <th>Account</th>
+                    <th class="num">Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="sl-order-id">#478</span><span class="sl-order-when">Yesterday, 4:20 pm</span></td>
+                    <td><div class="sl-acct"><span class="sl-avatar">OS</span><span>Oakhaven Studio<span class="sl-order-items">6 training sessions</span></span></div></td>
+                    <td class="num">$2,373</td>
+                    <td><span class="sl-status sl-status-ok">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="sl-order-id">#477</span><span class="sl-order-when">Yesterday, 11:05 am</span></td>
+                    <td><div class="sl-acct"><span class="sl-avatar">AR</span><span>Avocet Robotics<span class="sl-order-items">4 SMS credit packs</span></span></div></td>
+                    <td class="num">$123</td>
+                    <td><span class="sl-status sl-status-ok">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="sl-order-id">#474</span><span class="sl-order-when">Oct 7, 3:40 pm</span></td>
+                    <td><div class="sl-acct"><span class="sl-avatar">HO</span><span>Highpoint Outfitters<span class="sl-order-items">20 SMS credit packs</span></span></div></td>
+                    <td class="num">$525</td>
+                    <td><span class="sl-status sl-status-ok">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="sl-order-id">#457</span><span class="sl-order-when">Oct 7, 9:15 am</span></td>
+                    <td><div class="sl-acct"><span class="sl-avatar">AR</span><span>Avocet Robotics<span class="sl-order-items">2 training sessions</span></span></div></td>
+                    <td class="num">$861</td>
+                    <td><span class="sl-status sl-status-ok">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="sl-order-id">#471</span><span class="sl-order-when">Oct 6, 2:30 pm</span></td>
+                    <td><div class="sl-acct"><span class="sl-avatar">LA</span><span>Lumora AI<span class="sl-order-items">20 SMS credit packs</span></span></div></td>
+                    <td class="num">$500</td>
+                    <td><span class="sl-status sl-status-danger">Awaiting payment</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="sl-order-id">#456</span><span class="sl-order-when">Oct 6, 10:50 am</span></td>
+                    <td><div class="sl-acct"><span class="sl-avatar">HO</span><span>Highpoint Outfitters<span class="sl-order-items">1 training session</span></span></div></td>
+                    <td class="num">$368</td>
+                    <td><span class="sl-status sl-status-info">Invoiced</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sl-foot">
+              <p>22 more this month, $31,888 together.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/sales-live.js"></script>
+</body>
+</html>

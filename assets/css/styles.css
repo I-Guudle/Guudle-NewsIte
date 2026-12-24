@@ -288,12 +288,12 @@ body {
 
 /* ─── Split header — top bar + divider + nav menu row ─── */
 #site-header.site-nav--split {
-  --site-header-height: 64px;
+  --site-header-height: 76px;
 }
 
 @media (min-width: 1280px) {
   #site-header.site-nav--split {
-    --site-header-height: 118px;
+    --site-header-height: 156px;
   }
 }
 
@@ -520,8 +520,8 @@ body {
 
 @media (min-width: 1280px) {
   .nav-top-bar {
-    height: 62px;
-    min-height: 62px;
+    height: auto;
+    min-height: 104px;
   }
 
   .nav-menu-bar {
@@ -552,9 +552,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #CBD5E1;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #002080;
+  background: #f4f7fb;
+  border: 1px solid #d7e7f5;
   flex-shrink: 0;
 }
 
@@ -567,31 +567,38 @@ body {
 .mobile-nav-contact-item__label {
   font-size: 0.8125rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.92);
+  color: #334155;
 }
 
 .mobile-nav-contact-item__value {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #E2E8F0;
+  color: #002080;
   text-decoration: none;
 }
 
 .mobile-nav-contact-item__value:hover {
-  color: #fff;
+  color: #001860;
   text-decoration: underline;
 }
 
 .nav-top-bar {
-  height: 64px;
-  min-height: 64px;
+  height: auto;
+  min-height: 76px;
+  padding-top: 6px;
+  padding-bottom: 6px;
   transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  .nav-top-bar {
+    min-height: 86px;
+  }
 }
 
 @media (min-width: 1280px) {
   .nav-top-bar {
-    height: 58px;
-    min-height: 58px;
+    min-height: 104px;
   }
 }
 
@@ -1014,11 +1021,101 @@ body {
   filter: brightness(1.08);
 }
 
-/* ─── Site logo ─── */
+/* ─── Site logo ───
+   logo/GUUDLE-LOGO22-1.png is 1983×793. The full mark, including
+   the tagline, sits in y 152–620. Scale and clip only the empty
+   margin so that line stays visible. */
+.logo-frame {
+  --logo-h: 72px;
+  display: inline-flex;
+  align-items: center;
+  height: var(--logo-h);
+  overflow: hidden;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.logo-frame .site-logo {
+  display: block;
+  height: calc(var(--logo-h) * 1.5623);
+  width: auto;
+  max-height: none;
+  max-width: none;
+  margin-top: calc(var(--logo-h) * -0.2604);
+  margin-bottom: calc(var(--logo-h) * -0.3019);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.nav-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 1.05rem;
+  border-radius: 999px;
+  background: #002080;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(0, 32, 128, 0.22);
+}
+
+.nav-portal-btn:hover {
+  background: #001860;
+  color: #fff;
+}
+
+.nav-brand.logo-frame {
+  --logo-h: clamp(48px, 15vw, 64px);
+}
+
+@media (min-width: 768px) {
+  .nav-brand.logo-frame {
+    --logo-h: 70px;
+  }
+}
+
+/* Contact, sign-in, and the project button share this row until the
+   menu drops to its own line. Keep the wordmark large without pushing
+   those controls off the screen. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav-brand.logo-frame {
+    --logo-h: 58px;
+  }
+
+  #site-header .nav-top-right {
+    gap: 0.5rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1140px) {
+  .nav-brand.logo-frame {
+    --logo-h: 46px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nav-brand.logo-frame {
+    --logo-h: 88px;
+  }
+}
+
+.mobile-drawer .logo-frame {
+  --logo-h: 64px;
+}
+
+.site-footer__logo.logo-frame {
+  --logo-h: 76px;
+}
+
 .site-logo {
   display: block;
-  max-height: 48px;
   width: auto;
+  max-height: none;
   object-fit: contain;
 }
 

@@ -179,12 +179,25 @@
 
   function renderPortfolioLink(base) {
     const { portfolio } = window.GuudleMegaMenu;
+    const items = portfolio.categories || [];
     return `
-      <li class="list-none">
-        <a href="${base}${portfolio.href}" class="nav-link flex items-center gap-1" data-nav-match="our-work" data-nav-section="portfolio">
+      <li class="relative group mega-menu-item list-none">
+        <button type="button" class="mega-trigger nav-link flex items-center gap-1 cursor-pointer bg-transparent border-0" aria-haspopup="true" data-nav-match="our-work" data-nav-section="portfolio">
           ${faIcon('folder', 'text-xs opacity-70')}
           <span>Our Work</span>
-        </a>
+          <span class="nav-plus-indicator" aria-hidden="true">+</span>
+        </button>
+        <div class="sub_menu mega-panel mega-panel--simple">
+          <div class="mega-simple-grid">
+            ${items.map((item) => `
+              <a href="${base}${item.href}" class="mega-simple-link">
+                <span class="mega-simple-icon">${faIcon(item.icon || 'briefcase')}</span>
+                <span>${item.name}</span>
+              </a>
+            `).join('')}
+          </div>
+          ${megaFooter(base)}
+        </div>
       </li>`;
   }
 
@@ -263,13 +276,11 @@
 
   function renderAllMegaMenus(base) {
     if (!window.GuudleMegaMenu) return '';
-    const { company } = window.GuudleMegaMenu;
     return [
       renderServicesMega(base),
       renderSolutionsMega(base),
       renderPortfolioLink(base),
       `<li class="list-none"><a href="${base}pages/saas/pricing.html" class="nav-link flex items-center gap-1" data-nav-section="pricing"><span>Pricing</span></a></li>`,
-      renderSimpleDropdown(base, { ...company, icon: 'building', navSection: 'company' }),
     ].join('');
   }
 
@@ -297,7 +308,7 @@
     groups.push(
       { title: 'Industries', items: [{ name: 'All industries', href: 'pages/industries.html' }, ...d.industries.items.map((l) => ({ name: l.name, href: l.href }))] },
       { title: 'Solutions', items: d.solutions.items.map((l) => ({ name: l.name, href: l.href })) },
-      { title: 'Company', items: d.company.items.map((l) => ({ name: l.name, href: l.href })) },
+      { title: 'Our Work', items: (d.portfolio?.categories || [{ name: 'View Our Work', href: 'pages/our-work.html' }]).map((l) => ({ name: l.name, href: l.href })) },
     );
     return groups;
   }

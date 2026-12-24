@@ -41,7 +41,7 @@
   )).slice(0, 3);
 
   const live = p.url
-    ? `<a href="${esc(p.url)}" class="ow-btn ow-btn--ghost" target="_blank" rel="noopener noreferrer">Visit Live Site <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
+    ? `<a href="${esc(p.url)}" class="ow-btn ow-btn--ghost" target="_blank" rel="noopener noreferrer">Visit Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
     : '';
   const demo = p.demo
     ? `<a href="${esc(p.demo)}" class="ow-btn ow-btn--primary">Open the delivery app</a>`
@@ -54,6 +54,33 @@
   const experience = p.experience
     ? esc(p.experience)
     : `People use this solution through ${esc(p.projectType).toLowerCase()} flows designed around everyday work: ${(p.features || []).slice(0, 3).map(esc).join(', ') || 'clear tasks, visible status, and a path to complete the job'}. The interface is intended to support those tasks rather than showcase technology for its own sake.`;
+
+  const purpose = p.purpose
+    ? `<section class="cpox-section cpox-section--white" aria-labelledby="csd-purpose-heading">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="cpox-head">
+          <div class="cpox-label"><span class="cpox-label__line" aria-hidden="true"></span><span class="cpox-label__text">Purpose</span></div>
+          <h2 id="csd-purpose-heading" class="cpox-title font-display">Business purpose</h2>
+        </header>
+        <p class="cpox-lead">${esc(p.purpose)}</p>
+      </div>
+    </section>`
+    : '';
+
+  const devices = (p.desktopShot || p.mobileShot)
+    ? `<section class="cpox-section cpox-section--gray" aria-labelledby="csd-devices-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="cpox-head">
+          <div class="cpox-label"><span class="cpox-label__line" aria-hidden="true"></span><span class="cpox-label__text">Live website</span></div>
+          <h2 id="csd-devices-heading" class="cpox-title font-display">Desktop and mobile screenshots</h2>
+        </header>
+        <div class="csd-devices">
+          ${p.desktopShot ? `<figure class="csd-devices__desktop"><img src="${esc(p.desktopShot)}" alt="${esc(p.title)} desktop website screenshot" width="1440" height="900" loading="eager" decoding="async" data-fallback="${esc(p.fallback || '')}"><figcaption>Desktop</figcaption></figure>` : ''}
+          ${p.mobileShot ? `<figure class="csd-devices__mobile"><img src="${esc(p.mobileShot)}" alt="${esc(p.title)} mobile website screenshot" width="390" height="844" loading="lazy" decoding="async" data-fallback="${esc(p.fallback || '')}"><figcaption>Mobile</figcaption></figure>` : ''}
+        </div>
+      </div>
+    </section>`
+    : '';
 
   root.innerHTML = `
     <section class="csd-hero" aria-labelledby="csd-title">
@@ -84,11 +111,14 @@
           <article><dt>Client / Project</dt><dd>${esc(clientLabel)}</dd></article>
           <article><dt>Live website</dt><dd>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>` : 'Internal product'}</dd></article>
           <article><dt>Services</dt><dd>${esc((p.services || []).join(' · '))}</dd></article>
-          <article><dt>Technology</dt><dd>${esc((p.stack || []).join(' · '))}</dd></article>
+          <article><dt>Technology</dt><dd>${esc((p.stack || []).join(' · '))}${p.stackNote ? `<span class="csd-notes">${esc(p.stackNote)}</span>` : ''}</dd></article>
           <article><dt>Project Type</dt><dd>${esc(p.projectType)}</dd></article>
         </dl>
       </div>
     </section>
+
+    ${purpose}
+    ${devices}
 
     <section class="cpox-section cpox-section--gray">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -141,6 +171,7 @@
         <div class="ow-meta" aria-label="Technology stack">
           ${(p.stack || []).map((t) => `<span class="ow-chip">${esc(t)}</span>`).join('')}
         </div>
+        ${p.stackNote ? `<p class="csd-notes">${esc(p.stackNote)}</p>` : ''}
       </div>
     </section>
 
@@ -148,7 +179,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <header class="cpox-head">
           <div class="cpox-label"><span class="cpox-label__line" aria-hidden="true"></span><span class="cpox-label__text">Visuals</span></div>
-          <h2 id="csd-gallery-heading" class="cpox-title font-display">Product interfaces</h2>
+          <h2 id="csd-gallery-heading" class="cpox-title font-display">Project interfaces</h2>
         </header>
         <div class="csd-gallery">
           ${(p.gallery || []).map((g, i) => `
@@ -166,6 +197,7 @@
           <h2 id="csd-outcome-heading" class="cpox-title font-display">Outcome</h2>
         </header>
         <p class="cpox-lead">${esc(p.outcome)}</p>
+        ${p.notes ? `<p class="csd-notes">${esc(p.notes)}</p>` : ''}
       </div>
     </section>
 

@@ -10,11 +10,11 @@
 
   const { CATEGORIES, INDUSTRIES, TECH_GROUPS, PROJECTS } = data;
   const CASE_BASE = 'case-studies/';
-  const FEATURED_PIN = ['beba-gas', 'nearbycare', 'new-pollard', 'kuulow', 'beba24', 'jija-fashion'];
-  const CINEMA_TOP = ['beba-gas', 'nearbycare', 'new-pollard', 'kuulow', 'beba24'];
-  const CINEMA_BOTTOM = ['jija-fashion', 'leaforest', 'malmal', 'royaal-coffee', 'gwda'];
+  const FEATURED_PIN = ['fozam-limited', 'zamzam-decor', 'aecbed', 'kuulow', 'beba-gas', 'jija-fashion'];
+  const CINEMA_TOP = ['fozam-limited', 'zamzam-decor', 'aecbed', 'kuulow', 'beba-gas'];
+  const CINEMA_BOTTOM = ['jija-fashion', 'leaforest', 'nearbycare', 'royaal-coffee', 'gwda'];
   const CINEMA_IDS = new Set([...CINEMA_TOP, ...CINEMA_BOTTOM]);
-  const ACTION_PIN = ['new-pollard', 'kuulow', 'malmal', 'beba24', 'leaforest', 'nearbycare'];
+  const ACTION_PIN = ['fozam-limited', 'zamzam-decor', 'aecbed', 'kuulow', 'beba-gas', 'nearbycare'];
   const EASE_MS = 760;
   const AUTOPLAY_MS = 7000;
 

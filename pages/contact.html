@@ -31,7 +31,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="../assets/css/styles.css">
-  <link rel="stylesheet" href="../assets/css/contact.css">
+  <link rel="stylesheet" href="../assets/css/contact.css?v=ct3">
                           <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/site-unified.css">
   <link rel="stylesheet" href="../assets/css/enterprise-system.css">
@@ -62,52 +62,58 @@
     </section>
 
     <!-- Quick consultation cards -->
-    <section class="ct-section pt-0" aria-labelledby="ct-quick-heading">
+    <section class="ct-section ct-quick-section" aria-labelledby="ct-quick-heading">
       <div class="ct-container">
-        <h2 id="ct-quick-heading" class="ct-sr-only">Quick service consultation</h2>
-        <div class="ct-quick-grid ct-reveal">
-          <button type="button" class="ct-quick-card" data-quick="website">
-            <div class="ct-quick-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
-            <h3>Website Development</h3>
-            <p>Corporate sites, e-commerce &amp; landing pages.</p>
-            <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-          </button>
-          <button type="button" class="ct-quick-card" data-quick="mobile">
-            <div class="ct-quick-icon"><i class="fas fa-mobile-screen" aria-hidden="true"></i></div>
-            <h3>Mobile Apps</h3>
-            <p>iOS, Android &amp; cross-platform solutions.</p>
-            <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-          </button>
-          <button type="button" class="ct-quick-card" data-quick="ai">
-            <div class="ct-quick-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
-            <h3>AI Solutions</h3>
-            <p>ML, automation &amp; intelligent systems.</p>
-            <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-          </button>
-          <button type="button" class="ct-quick-card" data-quick="cloud">
-            <div class="ct-quick-icon"><i class="fas fa-cloud" aria-hidden="true"></i></div>
-            <h3>Cloud Engineering</h3>
-            <p>AWS, Azure &amp; scalable infrastructure.</p>
-            <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-          </button>
-          <button type="button" class="ct-quick-card" data-quick="enterprise">
-            <div class="ct-quick-icon"><i class="fas fa-building" aria-hidden="true"></i></div>
-            <h3>Enterprise Software</h3>
-            <p>ERP, CRM, HRMS &amp; custom platforms.</p>
-            <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-          </button>
-          <button type="button" class="ct-quick-card" data-quick="design">
-            <div class="ct-quick-icon"><i class="fas fa-palette" aria-hidden="true"></i></div>
-            <h3>UI/UX Design</h3>
-            <p>Product design &amp; design systems.</p>
-            <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-          </button>
-          <button type="button" class="ct-quick-card" data-quick="transformation">
-            <div class="ct-quick-icon"><i class="fas fa-arrows-spin" aria-hidden="true"></i></div>
-            <h3>Digital Transformation</h3>
-            <p>Modernize operations at scale.</p>
-            <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-          </button>
+        <div class="ct-quick-panel">
+          <header class="ct-quick-head">
+            <p class="ct-quick-eyebrow"><i class="fas fa-bolt" aria-hidden="true"></i> Quick consultation</p>
+            <h2 id="ct-quick-heading">Choose a service to request</h2>
+            <p>Select a card to start your inquiry with that service already selected.</p>
+          </header>
+          <div class="ct-quick-grid ct-reveal">
+            <button type="button" class="ct-quick-card" data-quick="website">
+              <div class="ct-quick-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
+              <h3>Website Development</h3>
+              <p>Corporate sites, e-commerce &amp; landing pages.</p>
+              <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" class="ct-quick-card" data-quick="mobile">
+              <div class="ct-quick-icon"><i class="fas fa-mobile-screen" aria-hidden="true"></i></div>
+              <h3>Mobile Apps</h3>
+              <p>iOS, Android &amp; cross-platform solutions.</p>
+              <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" class="ct-quick-card" data-quick="ai">
+              <div class="ct-quick-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+              <h3>AI Solutions</h3>
+              <p>ML, automation &amp; intelligent systems.</p>
+              <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" class="ct-quick-card" data-quick="cloud">
+              <div class="ct-quick-icon"><i class="fas fa-cloud" aria-hidden="true"></i></div>
+              <h3>Cloud Engineering</h3>
+              <p>AWS, Azure &amp; scalable infrastructure.</p>
+              <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" class="ct-quick-card" data-quick="enterprise">
+              <div class="ct-quick-icon"><i class="fas fa-building" aria-hidden="true"></i></div>
+              <h3>Enterprise Software</h3>
+              <p>ERP, CRM, HRMS &amp; custom platforms.</p>
+              <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" class="ct-quick-card" data-quick="design">
+              <div class="ct-quick-icon"><i class="fas fa-palette" aria-hidden="true"></i></div>
+              <h3>UI/UX Design</h3>
+              <p>Product design &amp; design systems.</p>
+              <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+            <button type="button" class="ct-quick-card" data-quick="transformation">
+              <div class="ct-quick-icon"><i class="fas fa-arrows-spin" aria-hidden="true"></i></div>
+              <h3>Digital Transformation</h3>
+              <p>Modernize operations at scale.</p>
+              <span class="ct-quick-link">Request <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: guudle
+      POSTGRES_PASSWORD: guudle
+      POSTGRES_DB: guudle
+    ports:
+      - "5433:5432"
+    volumes:
+      - guudle_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guudle -d guudle"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  guudle_pg:

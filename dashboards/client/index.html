@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Northline Legal Workspace | GUUDLE Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/guudle-dashboard.css">
+</head>
+<body class="gdb gdb--client">
+  <aside class="gdb-sidebar">
+    <a class="gdb-brand" href="../../pages/saas/index.html">
+      <strong>Northline Legal</strong>
+      <small>GUUDLE Client Workspace</small>
+    </a>
+    <nav class="gdb-nav" id="gdb-nav" aria-label="Client workspace"></nav>
+    <div class="gdb-side-foot">
+      <a href="../admin/index.html">Open Super Admin</a>
+      <a href="../../pages/saas/pricing.html">Plans & billing</a>
+      <a href="../../pages/saas/login.html">Sign out</a>
+    </div>
+  </aside>
+  <div class="gdb-main">
+    <header class="gdb-topbar">
+      <div>
+        <h1 id="gdb-title">Workspace overview</h1>
+        <p id="gdb-crumb">Northline Legal / Home</p>
+      </div>
+      <div class="gdb-top-actions">
+        <a class="gdb-btn gdb-btn--ghost" href="../../pages/saas/support.html">Help</a>
+        <a class="gdb-btn gdb-btn--primary" href="#invoices">Create invoice</a>
+      </div>
+    </header>
+    <div class="gdb-view" id="gdb-view"></div>
+  </div>
+  <script>
+    window.GDB_CONFIG = {
+      role: 'client',
+      nav: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'clients', label: 'Clients' },
+        { id: 'contacts', label: 'Contacts' },
+        { id: 'leads', label: 'Leads' },
+        { id: 'opportunities', label: 'Opportunities' },
+        { id: 'sales', label: 'Sales' },
+        { id: 'projects', label: 'Projects' },
+        { id: 'tasks', label: 'Tasks' },
+        { id: 'time', label: 'Time' },
+        { id: 'estimates', label: 'Estimates' },
+        { id: 'proposals', label: 'Proposals' },
+        { id: 'invoices', label: 'Invoices' },
+        { id: 'payments', label: 'Payments' },
+        { id: 'team', label: 'Team' },
+        { id: 'automation', label: 'Automation' },
+        { id: 'documents', label: 'Documents' },
+        { id: 'messages', label: 'Messages' },
+        { id: 'collaboration', label: 'Client portal' },
+        { id: 'reports', label: 'Reports' },
+        { id: 'analytics', label: 'Analytics' },
+      ],
+    };
+  </script>
+  <script src="../../assets/js/guudle-dashboard.js"></script>
+</body>
+</html>

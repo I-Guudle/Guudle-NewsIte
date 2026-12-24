@@ -69,9 +69,35 @@
 .guudle-site .bweb-cta__inner h2,
 .guudle-site .lm-hero h1,
 .guudle-site .cma-cta-band h2,
-.guudle-site .ind-hero h1 {
+.guudle-site .ind-hero h1,
+.guudle-site .csd-hero h1,
+.guudle-site .csd-hero h2,
+.guudle-site .gv-band--image h2,
+.guudle-site .gv-band--image .cpox-title {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+}
+.guudle-site .csd-hero p,
+.guudle-site .csd-hero a:not(.ow-btn) {
+  color: #ffffff !important;
+}
+.guudle-site .csd-hero .ow-btn--ghost {
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
+.guudle-site .csd-hero img {
+  position: absolute !important;
+  z-index: 0 !important;
+}
+.guudle-site .csd-hero__veil {
+  position: absolute !important;
+  z-index: 1 !important;
+}
+.guudle-site .csd-hero__inner {
+  position: relative !important;
+  z-index: 3 !important;
 }
 
 .guudle-site .cma-parallax .cma-title span,
@@ -257,4 +283,126 @@
 .ind-secure,
 .ind-cta {
   background: var(--soft-white);
+}
+
+/* Showcase section and Client Portal button stay on the logo navy,
+   with white or deep navy type so the copy stays readable. */
+.home-saas.guudle-site .hs-hero__title,
+.home-saas.guudle-site .hs-hero__title span {
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+}
+
+.home-saas.guudle-site .hs-hero__sub {
+  color: #1a3358 !important;
+  -webkit-text-fill-color: #1a3358 !important;
+  font-size: 1.08rem !important;
+  font-weight: 500 !important;
+}
+
+.home-saas.guudle-site .hs-hero__cta,
+.home-saas.guudle-site .hs-hero__cta:hover {
+  background: #002080 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #002080 !important;
+}
+
+.home-saas.guudle-site .hs-hero__cta:hover {
+  background: #001860 !important;
+  border-color: #001860 !important;
+}
+
+#site-header .nav-portal-btn {
+  background: #002080 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+#site-header .nav-portal-btn:hover {
+  background: #001860 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.mobile-drawer .mobile-nav-link.mobile-portal-link,
+.mobile-drawer .mobile-nav-link.mobile-portal-link:hover {
+  background: #002080 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Pricing page buttons stay readable after this sheet loads last. */
+.gbp-pricing .gbp-btn--primary,
+.gbp-pricing .gbp-btn--primary:hover,
+.gbp-pricing .gbp-btn--primary:focus-visible {
+  background: #002080 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #002080 !important;
+}
+
+.gbp-pricing .gbp-btn--primary:hover {
+  background: #001860 !important;
+  border-color: #001860 !important;
+}
+
+.gbp-pricing .gbp-btn--light,
+.gbp-pricing .gbp-btn--light:hover,
+.gbp-pricing .gbp-btn--light:focus-visible {
+  background: #ffffff !important;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  border-color: #ffffff !important;
+}
+
+.gbp-pricing .gbp-btn--ghost,
+.gbp-pricing .gbp-btn--ghost:focus-visible {
+  background: transparent !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+}
+
+.gbp-pricing .gbp-btn--ghost:hover {
+  background: #ffffff !important;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  border-color: #ffffff !important;
+}
+
+.gbp-pricing .gbp-btn--outline,
+.gbp-pricing .gbp-btn--outline:hover,
+.gbp-pricing .gbp-btn--outline:focus-visible {
+  background: #ffffff !important;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  border: 1px solid #002080 !important;
+}
+
+.gbp-pricing .gbp-btn--outline:hover {
+  background: #eef6fb !important;
+}
+
+.gbp-pricing .gbp-bill__switch button {
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  background: transparent !important;
+}
+
+.gbp-pricing .gbp-bill__switch button[aria-pressed="true"],
+.gbp-pricing .gbp-bill__switch button[aria-pressed="true"]:hover {
+  background: #002080 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.gbp-pricing .gbp-subnav a:hover,
+.gbp-pricing .gbp-subnav a.is-active {
+  background: #002080 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }

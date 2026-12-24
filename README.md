@@ -22,7 +22,6 @@ Browser config: `assets/js/supabase-config.local.js`
 │       └── services-data.js   # Service page content reference
 ├── pages/
 │   ├── about.html
-│   ├── blog.html
 │   ├── careers.html
 │   ├── contact.html
 │   ├── industries.html
@@ -81,6 +80,12 @@ Browser config: `assets/js/supabase-config.local.js`
 - Edit `assets/js/components.js` for navigation, footer, and site info
 - Edit `assets/css/styles.css` for custom animations and theme variables
 - Regenerate service pages: `powershell -ExecutionPolicy Bypass -File generate-services.ps1`
+
+## SaaS platform
+
+The Next.js application lives in `src/` beside this website. Marketing pages are under `/`. Administration is under `/admin`. Client workspaces are under `/portal`. The original HTML site remains at `/classic`.
+
+Setup and operations: [docs/architecture.md](docs/architecture.md), [docs/migration-map.md](docs/migration-map.md), [docs/database.md](docs/database.md), [docs/security.md](docs/security.md), [docs/deployment.md](docs/deployment.md).
 
 ## License
 

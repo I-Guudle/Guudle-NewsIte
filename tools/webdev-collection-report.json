@@ -1,0 +1,114 @@
+[
+  {
+    "file": "website-development.html",
+    "h1": "Building Web Experiences Designed for Growth",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 63139
+  },
+  {
+    "file": "business-website.html",
+    "h1": "Work smarter with a website built to win trust",
+    "bands": 4,
+    "solids": 4,
+    "bytes": 23995
+  },
+  {
+    "file": "ecommerce.html",
+    "h1": "Digital Commerce Experiences Built to Convert",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 69692
+  },
+  {
+    "file": "cms.html",
+    "h1": "Content Systems Teams Can Publish With Confidence",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62165
+  },
+  {
+    "file": "frontend-development.html",
+    "h1": "Frontend Development Pixel-Perfect Interfaces",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62682
+  },
+  {
+    "file": "backend-development.html",
+    "h1": "Backend Development Robust APIs &amp; Scalable Systems",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62601
+  },
+  {
+    "file": "full-stack-development.html",
+    "h1": "Full-Stack Development One Team, Complete Delivery",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62832
+  },
+  {
+    "file": "marketplace-development.html",
+    "h1": "Marketplace Development Connect Buyers &amp; Sellers",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62877
+  },
+  {
+    "file": "web-portal-development.html",
+    "h1": "Web Portal Development Centralized Digital Hubs",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62592
+  },
+  {
+    "file": "cloud-solutions.html",
+    "h1": "Infrastructure Built for Scale and Reliability",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62261
+  },
+  {
+    "file": "seo-digital-optimization.html",
+    "h1": "SEO &amp; Digital Optimization Rank Higher, Convert More",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62817
+  },
+  {
+    "file": "maintenance-support.html",
+    "h1": "Website Maintenance Always On, Always Secure",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62660
+  },
+  {
+    "file": "ui-ux-design.html",
+    "h1": "Designing Digital Experiences People Understand",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 61868
+  },
+  {
+    "file": "website-security.html",
+    "h1": "Website Security Protect What Matters",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62775
+  },
+  {
+    "file": "legacy-modernization.html",
+    "h1": "Modernise Legacy Systems. Build the Future.",
+    "bands": 4,
+    "solids": 6,
+    "bytes": 26625
+  },
+  {
+    "file": "emerging-web-technologies.html",
+    "h1": "Emerging Web Technologies Build for Tomorrow",
+    "bands": 6,
+    "solids": 9,
+    "bytes": 62718
+  }
+]

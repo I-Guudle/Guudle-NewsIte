@@ -3,7 +3,9 @@ const path = require('path');
 
 const projects = [
   ['jija-fashion', 'Jija Fashion', 'UK fashion and beauty e-commerce storefront with a category-rich catalogue and mobile-first checkout.'],
-  ['zamzam-decor', 'Zamzam Decor', 'Premium home décor e-commerce with collection-led browsing and brand-forward shopping.'],
+  ['zamzam-decor', 'Zamzam Decor', 'Nairobi interior and exterior design website with services, project gallery, and a free-quote pathway.'],
+  ['fozam-limited', 'Fozam Limited', 'Construction, interiors, and project-delivery website for FOZAM Ltd.'],
+  ['aecbed', 'AECBED', 'Public website for African Environmental Conservation and Blue Economy Development.'],
   ['siraj-paints', 'Siraj Paints', 'Corporate website and product catalogue for paints, coatings, and industrial solutions.'],
   ['barakat-bookshop', 'Barakat Bookshop', 'Bilingual Islamic bookshop with a deep catalogue and RTL-aware shopping experience.'],
   ['motorparts360', 'Motor Parts 360', 'Automotive parts e-commerce with fitment-oriented browsing and secure ordering.'],
@@ -33,19 +35,16 @@ const projects = [
   ['customer-portal', 'Customer Portal', 'Authenticated portal for account access, documents, and service requests.'],
   ['business-management', 'Business Management Platform', 'SaaS workspace for jobs, customers, and day-to-day operational control.'],
   ['gwda', 'GWDA', 'Charity website for health, WASH, education, and livelihoods programmes in Somaliland.'],
-  ['kuulow', 'Kuulow', 'National health exchange platform site for FHIR-aligned clinical interoperability.'],
+  ['kuulow', 'Kuulow', 'KUULOW FOUNDATION website covering education, healthcare, water, campaigns, and donation.'],
   ['new-pollard', 'New Pollard', 'SaaS marketing site for one-click cross-platform campaign automation.'],
   ['royaal-coffee', 'Royaal Coffee', 'UK store for Italian coffee beans, machines, grinders, and hospitality equipment.'],
-  ['gojuno', 'Gojuno', 'UK frankincense essential-oil catalogue with origin, distillation, and enquiry pathways.'],
   ['sombrit', 'SOMBRIT', 'Tuition-centre website for Year 6+ through GCSE, AS, and A Level academic support.'],
   ['marsai', 'MarsAI', 'AI studio and cloud-infrastructure product website for automation and enterprise services.'],
   ['assunnah', 'Assunnah Islamic Centre', 'North London Islamic centre site for prayer, madrasah, institute, and rebuild donations.'],
   ['chargefox', 'Chargefox', 'London PCO and PHV car-hire website for Uber-ready weekly rentals.'],
   ['elmi-tech-group', 'Elmi Tech Group', 'IT services website covering security, software, web, mobile, training, and managed support.'],
   ['malmal', 'Malmal', 'Workflow automation site for sales, support, finance, and operations integrations.'],
-  ['pure-myrrh', 'Pure Myrrh', 'Freight and cargo website with quotes, live tracking, and air, sea, and land services.'],
   ['sougal', 'Sougal', 'Fashion e-commerce store for menswear, womenswear, shoes, and accessories.'],
-  ['malma1', 'Malma1', 'Client business website with a professional brand presence and enquiry pathway.'],
   ['beba24', 'Beba24', 'Local services marketplace connecting customers with nearby professionals to search, book, and review.'],
 ];
 
@@ -81,6 +80,7 @@ for (const [id, title, desc] of projects) {
   <link rel="stylesheet" href="../../assets/css/home.css">
   <link rel="stylesheet" href="../../assets/css/svc-corpox.css">
   <link rel="stylesheet" href="../../assets/css/our-work.css">
+  <link rel="stylesheet" href="../../assets/css/enterprise-system.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"Article","headline":"${title} Case Study","description":"${desc}","author":{"@type":"Organization","name":"Guudle IT Solutions"},"publisher":{"@type":"Organization","name":"Guudle IT Solutions","url":"https://guudle.com"},"url":"${url}"},

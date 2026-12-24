@@ -1,0 +1,5 @@
+export function safeAppPath(value: string | null | undefined, fallback: string) {
+  if (!value) return fallback;
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\") || value.includes("://")) return fallback;
+  return value;
+}

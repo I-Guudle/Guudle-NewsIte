@@ -259,6 +259,18 @@ body.guudle-site:not(.home-saas) .gv-band--image > :not(.gv-parallax__bg):not(.g
   position: relative;
   z-index: 2;
 }
+body.guudle-site:not(.home-saas) .csd-hero.gv-band--image > img {
+  position: absolute !important;
+  z-index: 0 !important;
+}
+body.guudle-site:not(.home-saas) .csd-hero.gv-band--image > .csd-hero__veil {
+  position: absolute !important;
+  z-index: 1 !important;
+}
+body.guudle-site:not(.home-saas) .csd-hero.gv-band--image > .csd-hero__inner {
+  position: relative !important;
+  z-index: 3 !important;
+}
 
 body.guudle-site:not(.home-saas) .gv-band--image h2,
 body.guudle-site:not(.home-saas) .gv-band--image .cma-title,

@@ -1,0 +1,257 @@
+/* AI Innovation Hub — rebuilt lab, capabilities, and CTA */
+
+.aih {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.aih-lab,
+.aih-caps,
+.aih-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.aih-lab {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem);
+  background:
+    radial-gradient(ellipse 50% 60% at 100% 0%, rgba(0, 174, 239, 0.16), transparent 58%),
+    linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
+  border: 1px solid rgba(0, 32, 128, 0.1);
+  box-shadow: 0 18px 48px rgba(0, 32, 128, 0.08);
+}
+
+.aih-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.7rem;
+  color: #0096d6 !important;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.guudle-site .aih-title,
+.home-navy-refined .aih-title,
+.aih-title {
+  margin: 0;
+  max-width: 18ch;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.04em;
+}
+
+.aih-lead {
+  margin: 0.85rem 0 1.25rem;
+  max-width: 38rem;
+  color: #1a3358 !important;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.aih-pillars {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.aih-pillar,
+.aih-cap {
+  background: #fff;
+  border: 1px solid rgba(0, 32, 128, 0.08);
+  border-radius: 1.15rem;
+  box-shadow: 0 10px 24px rgba(0, 32, 128, 0.05);
+}
+
+.aih-pillar {
+  padding: 1.2rem 1.15rem 1.25rem;
+}
+
+.aih-pillar__icon,
+.aih-cap__icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.85rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #00aeef, #002080);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.guudle-site .aih-pillar h4,
+.guudle-site .aih-cap h4,
+.home-navy-refined .aih-pillar h4,
+.home-navy-refined .aih-cap h4,
+.aih-pillar h4,
+.aih-cap h4 {
+  margin: 0 0 0.4rem;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+}
+
+.aih-pillar p,
+.aih-cap p {
+  margin: 0;
+  color: #334155 !important;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.aih-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.85rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.aih-btn i { transition: transform 0.25s ease; }
+.aih-btn:hover i { transform: translateX(3px); }
+.aih-btn:hover { transform: translateY(-2px); }
+
+.aih-btn--navy {
+  background: #002080;
+  color: #fff !important;
+  box-shadow: 0 12px 28px rgba(0, 32, 128, 0.22);
+}
+
+.aih-btn--navy:hover { background: #001860; }
+
+.aih-caps {
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+  background: #fff;
+  border: 1px solid rgba(0, 32, 128, 0.08);
+  box-shadow: 0 14px 36px rgba(0, 32, 128, 0.06);
+}
+
+.guudle-site .aih-caps__title,
+.home-navy-refined .aih-caps__title,
+.aih-caps__title {
+  margin: 0 0 1.15rem;
+  text-align: center;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem) !important;
+  font-weight: 800 !important;
+}
+
+.aih-caps__grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.aih-cap {
+  display: block;
+  padding: 1.15rem 1.1rem 1.2rem;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.aih-cap:hover,
+.aih-cap:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(0, 150, 214, 0.4);
+  box-shadow: 0 16px 32px rgba(0, 32, 128, 0.1);
+}
+
+.aih-cap:focus-visible {
+  outline: 2px solid #0096d6;
+  outline-offset: 3px;
+}
+
+.aih-cta {
+  padding: clamp(1.8rem, 4vw, 2.8rem) clamp(1.2rem, 3vw, 2.2rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 50% 70% at 15% 20%, rgba(0, 174, 239, 0.28), transparent 55%),
+    linear-gradient(135deg, #00164f 0%, #002080 52%, #013a8a 100%);
+  box-shadow: 0 22px 50px rgba(0, 32, 128, 0.22);
+}
+
+.guudle-site .aih-cta__title,
+.home-navy-refined .aih-cta__title,
+.aih-cta__title {
+  margin: 0 0 0.75rem;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: clamp(1.5rem, 3vw, 2.2rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+}
+
+.aih-cta__sub {
+  margin: 0 auto 1.4rem;
+  max-width: 40rem;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.aih-cta__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.aih-btn--light {
+  background: #fff;
+  color: #002080 !important;
+}
+
+.aih-btn--ghost {
+  background: transparent;
+  color: #fff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.aih-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+@media (min-width: 768px) {
+  .aih-pillars { grid-template-columns: repeat(3, 1fr); }
+  .aih-caps__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .aih-lab {
+    grid-template-columns: 0.92fr 1.08fr;
+    align-items: center;
+    gap: 2rem;
+  }
+  .aih-caps__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .aih-btn { width: 100%; }
+  .aih-cta__btns { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aih-btn,
+  .aih-btn i,
+  .aih-cap {
+    transition: none !important;
+    transform: none !important;
+  }
+}

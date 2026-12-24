@@ -497,8 +497,8 @@
 }
 
 .home-navy-refined .mobile-nav-contact-item a[href^="tel:"] {
-  color: #e2e8f0 !important;
-  -webkit-text-fill-color: #e2e8f0 !important;
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
 }
 
 /* ─── Footer area on homepage inherits from components ─── */

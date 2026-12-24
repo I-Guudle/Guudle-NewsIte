@@ -120,11 +120,14 @@
   flex: 1;
 }
 
+.guudle-offer-logo-frame {
+  --logo-h: 64px;
+  margin-bottom: 1rem;
+}
+
 .guudle-offer-logo {
   display: block;
-  height: 2rem;
   width: auto;
-  margin-bottom: 1rem;
 }
 
 .guudle-offer-badge {

@@ -50,6 +50,7 @@
     if (path.includes('/dashboards/')) return true;
     if (path.includes('/pages/gas/')) return true;
     if (path.includes('/saas/login') || path.includes('/saas/register')) return true;
+    if (body.classList.contains('gbp-pricing')) return true;
     return false;
   }
 
@@ -167,7 +168,7 @@
     if (firstHero) firstHero.classList.add('gv-hero');
 
     const allBands = collect(main);
-    const pinned = allBands.filter((el) => el.matches('.svc-related') || el.querySelector('form'));
+    const pinned = allBands.filter((el) => el.matches('.svc-related, .ct-quick-section') || el.querySelector('form'));
     const sections = allBands.filter((el) => !pinned.includes(el));
     const pool = poolFor(location.pathname || '');
     let imageIndex = 0;

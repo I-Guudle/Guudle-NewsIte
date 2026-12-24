@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>GUUDLE Super Admin | Business Operating Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/guudle-dashboard.css">
+</head>
+<body class="gdb gdb--admin">
+  <aside class="gdb-sidebar">
+    <a class="gdb-brand" href="../../pages/saas/index.html">
+      <strong>GUUDLE Super Admin</strong>
+      <small>Business Operating Platform</small>
+    </a>
+    <nav class="gdb-nav" id="gdb-nav" aria-label="Super Admin"></nav>
+    <div class="gdb-side-foot">
+      <a href="../client/index.html">View as tenant workspace</a>
+      <a href="../../pages/saas/index.html">Public platform site</a>
+      <a href="../../pages/saas/login.html">Sign out</a>
+    </div>
+  </aside>
+  <div class="gdb-main">
+    <header class="gdb-topbar">
+      <div>
+        <h1 id="gdb-title">Platform overview</h1>
+        <p id="gdb-crumb">Super Admin / Control plane</p>
+      </div>
+      <div class="gdb-top-actions">
+        <a class="gdb-btn gdb-btn--ghost" href="../../pages/saas/support.html">Support</a>
+        <a class="gdb-btn gdb-btn--primary" href="#tenants">New tenant</a>
+      </div>
+    </header>
+    <div class="gdb-view" id="gdb-view"></div>
+  </div>
+  <script>
+    window.GDB_CONFIG = {
+      role: 'admin',
+      nav: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'tenants', label: 'Tenants' },
+        { id: 'customers', label: 'Customers' },
+        { id: 'users', label: 'Users' },
+        { id: 'plans', label: 'SaaS plans' },
+        { id: 'subscriptions', label: 'Subscriptions' },
+        { id: 'products', label: 'Products' },
+        { id: 'services', label: 'Services' },
+        { id: 'payments', label: 'Payments' },
+        { id: 'invoices', label: 'Invoices' },
+        { id: 'revenue', label: 'Revenue' },
+        { id: 'analytics', label: 'Analytics' },
+        { id: 'support', label: 'Support' },
+        { id: 'permissions', label: 'Permissions' },
+        { id: 'automation', label: 'Automation' },
+        { id: 'settings', label: 'Settings' },
+        { id: 'health', label: 'System health' },
+      ],
+    };
+  </script>
+  <script src="../../assets/js/guudle-dashboard.js"></script>
+</body>
+</html>

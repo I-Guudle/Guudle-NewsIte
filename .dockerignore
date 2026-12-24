@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+*.zip
+*.rar
+*.exe
+*.docx
+coverage
+playwright-report
+test-results
+storage
+.env
+.env.*
+!.env.example
+ABDI-WELI-DASHBOARD
+cuba-4aug26

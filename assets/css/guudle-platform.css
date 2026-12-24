@@ -133,9 +133,18 @@
 .gbp-btn:hover { transform: translateY(-1px); }
 
 .gbp-btn--primary {
-  background: linear-gradient(90deg, #002080, #FFFFFF);
-  color: #002080;
-  box-shadow: 0 12px 28px rgba(0, 32, 128, 0.28);
+  background: #002080;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  border: 1px solid #002080;
+  box-shadow: 0 10px 22px rgba(0, 32, 128, 0.18);
+}
+.gbp-btn--primary:hover,
+.gbp-btn--primary:focus-visible {
+  background: #001860;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  border-color: #001860;
 }
 .gbp-btn--ghost {
   border: 1px solid rgba(255, 255, 255, 0.28);

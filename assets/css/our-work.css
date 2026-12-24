@@ -651,14 +651,28 @@
 /* ── Case study detail ── */
 .csd-hero { position: relative; overflow: hidden; background: var(--ow-navy); color: #fff; min-height: 68vh; display: grid; align-items: end; }
 .csd-hero img,
-.csd-hero__shot { position: absolute; inset: 0; width: 100%; height: 100%; }
+.csd-hero__shot { position: absolute !important; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .csd-hero img { object-fit: cover; object-position: top center; }
+.csd-hero .gv-parallax__bg,
+.csd-hero .gv-parallax__overlay { display: none !important; }
+.csd-hero img { transform: none !important; }
 .csd-hero__actions { position: relative; z-index: 2; margin-top: 1.25rem; }
 .csd-hero .ow-btn--ghost { color: #fff; border-color: rgba(255,255,255,0.35); }
-.csd-hero__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 32, 128,0.2) 0%, rgba(0, 32, 128,0.88) 100%); pointer-events: none; }
-.csd-hero__inner { position: relative; z-index: 1; max-width: 80rem; margin: 0 auto; padding: 8rem 1rem 3.25rem; width: 100%; }
-.csd-hero h1 { font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 800; line-height: 1.1; margin: 0.5rem 0 0.75rem; }
-.csd-hero p { max-width: 40rem; color: rgba(255,255,255,0.82); font-size: 1.05rem; line-height: 1.65; }
+.csd-hero__veil { position: absolute !important; inset: 0; background: linear-gradient(180deg, rgba(0, 16, 64, 0.42) 0%, rgba(0, 16, 64, 0.82) 100%); pointer-events: none; z-index: 1; }
+.csd-hero__inner { position: relative; z-index: 3; max-width: 80rem; margin: 0 auto; padding: 8rem 1rem 3.25rem; width: 100%; }
+.csd-hero h1 { font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 800; line-height: 1.1; margin: 0.5rem 0 0.75rem; color: #fff; }
+.csd-hero p { max-width: 40rem; color: rgba(255,255,255,0.9); font-size: 1.05rem; line-height: 1.65; }
+.ow-page .csd-hero.gv-band--image,
+.ow-page .csd-hero.gv-band--image h1,
+.ow-page .csd-hero.gv-band--image p,
+.ow-page .csd-hero.gv-band--image a { color: #fff; }
+.ow-page .gv-band--image .cpox-lead,
+.ow-page .gv-band--image .csd-split p,
+.ow-page .gv-band--image .csd-notes,
+.ow-page .gv-band--image .csd-features span { color: rgba(255,255,255,0.9); }
+.ow-page .gv-band--image h2,
+.ow-page .gv-band--image .cpox-title,
+.ow-page .gv-band--image .cpox-label__text { color: #fff; }
 .csd-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
 .csd-pill { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.28rem 0.65rem; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); }
 .csd-overview { display: grid; gap: 1rem; }
@@ -686,6 +700,13 @@
 .csd-gallery figure { margin: 0; border-radius: 1rem; overflow: hidden; background: #e8eef5; }
 .csd-gallery img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; object-position: top center; }
 .csd-gallery figure:first-child { grid-row: span 2; }
+.csd-devices { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 900px) { .csd-devices { grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.7fr); } }
+.csd-devices figure { margin: 0; background: #fff; border: 1px solid var(--ow-line); border-radius: 1rem; overflow: hidden; }
+.csd-devices img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top center; background: #e8eef5; }
+.csd-devices figcaption { padding: 0.7rem 1rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ow-navy); }
+.csd-notes { display: block; margin-top: 0.75rem; color: #64748b; font-size: 0.92rem; line-height: 1.55; }
+.csd-devices__mobile img { max-height: 640px; object-fit: contain; background: #0f172a; }
 .csd-related { display: grid; gap: 1.25rem; }
 @media (min-width: 768px) { .csd-related { grid-template-columns: repeat(3, 1fr); } }
 

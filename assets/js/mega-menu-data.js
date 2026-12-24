@@ -169,9 +169,16 @@ window.GuudleMegaMenu = {
     label: 'Our Work',
     categories: [
       { name: 'View Our Work', href: 'pages/our-work.html#ow-work', icon: 'briefcase' },
+      { name: 'Fozam Limited', href: 'pages/case-studies/fozam-limited.html', icon: 'building' },
+      { name: 'Zamzam Decor', href: 'pages/case-studies/zamzam-decor.html', icon: 'building' },
+      { name: 'AECBED', href: 'pages/case-studies/aecbed.html', icon: 'building' },
+      { name: 'Kuulow', href: 'pages/case-studies/kuulow.html', icon: 'building' },
     ],
     featured: [
-      { title: 'Our Work', industry: 'Case Studies', href: 'pages/our-work.html#ow-work' },
+      { title: 'Fozam Limited', industry: 'Construction & Interiors', href: 'pages/case-studies/fozam-limited.html' },
+      { title: 'Zamzam Decor', industry: 'Interior & Exterior Design', href: 'pages/case-studies/zamzam-decor.html' },
+      { title: 'AECBED', industry: 'Environment & Conservation', href: 'pages/case-studies/aecbed.html' },
+      { title: 'Kuulow', industry: 'Non-Profit & Community', href: 'pages/case-studies/kuulow.html' },
     ],
     href: 'pages/our-work.html',
   },

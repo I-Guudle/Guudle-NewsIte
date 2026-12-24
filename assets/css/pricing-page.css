@@ -1,0 +1,410 @@
+/* Pricing page — navy, aqua, white. Scoped so other platform pages stay as they are. */
+
+.gbp-pricing {
+  --price-navy: #002080;
+  --price-navy-deep: #001860;
+  --price-aqua: #0096d6;
+  --price-ink: #1a3358;
+  --price-body: #334155;
+  --price-muted: #4d6280;
+  --price-line: #e2e8f0;
+  --price-soft: #f7f9fc;
+}
+
+.gbp-pricing main > section.gbp-pricing-hero {
+  min-height: 0;
+  padding: 8.75rem 0 4.25rem;
+  background: #002080 !important;
+  background-image: none !important;
+  color: #ffffff;
+}
+
+.gbp-pricing main > section.gbp-pricing-hero::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+.gbp-pricing .gbp-pricing-hero .gbp-hero__content {
+  max-width: 44rem;
+}
+
+.gbp-pricing .gbp-pricing-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.gbp-pricing .gbp-pricing-hero .gbp-hero__lead {
+  color: #f4f8ff !important;
+  -webkit-text-fill-color: #f4f8ff !important;
+  font-size: 1.05rem;
+}
+
+.gbp-pricing .gbp-section {
+  padding: 4.25rem 0;
+}
+
+.gbp-pricing .gbp-section h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  letter-spacing: -0.02em;
+  color: var(--price-navy);
+}
+
+.gbp-pricing .gbp-lead,
+.gbp-pricing .gbp-plan p,
+.gbp-pricing .gbp-faq p {
+  color: var(--price-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.gbp-pricing .gbp-kicker {
+  color: var(--price-aqua) !important;
+  -webkit-text-fill-color: var(--price-aqua) !important;
+  letter-spacing: 0.12em;
+}
+
+.gbp-pricing .gbp-subnav {
+  top: var(--site-header-height, 7.5rem);
+}
+
+.gbp-bill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.gbp-bill__switch {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--price-line);
+  gap: 0.25rem;
+}
+
+.gbp-bill__switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--price-navy);
+  -webkit-text-fill-color: var(--price-navy);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.gbp-bill__switch button[aria-pressed="true"] {
+  background: var(--price-navy);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+
+.gbp-bill__switch button:focus-visible,
+.gbp-pricing .gbp-btn:focus-visible,
+.gbp-pricing .gbp-faq summary:focus-visible {
+  outline: 2px solid var(--price-aqua);
+  outline-offset: 3px;
+}
+
+.gbp-bill__save {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: #e7f6fd;
+  color: var(--price-navy);
+  -webkit-text-fill-color: var(--price-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.gbp-bill__switch button[aria-pressed="true"] .gbp-bill__save {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+
+.gbp-bill__status,
+.gbp-bill__note {
+  margin: 0;
+  color: var(--price-muted);
+  font-size: 0.95rem;
+  max-width: 42rem;
+}
+
+.gbp-pricing .gbp-plans {
+  margin-top: 1.75rem;
+}
+
+.gbp-pricing .gbp-plan {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 1.1rem;
+  padding: 1.6rem 1.4rem 1.4rem;
+  box-shadow: 0 10px 28px rgba(0, 32, 128, 0.05);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.gbp-pricing .gbp-plan:hover {
+  box-shadow: 0 16px 36px rgba(0, 32, 128, 0.1);
+  border-color: #b9d7ea;
+}
+
+.gbp-pricing .gbp-plan--featured {
+  border: 1px solid var(--price-navy);
+  box-shadow: 0 18px 40px rgba(0, 32, 128, 0.12);
+  transform: none;
+}
+
+.gbp-plan__badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #e7f6fd;
+  color: var(--price-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+}
+
+.gbp-pricing .gbp-plan h3 {
+  margin: 0.35rem 0 0.35rem;
+  font-size: 1.25rem;
+  color: var(--price-navy);
+}
+
+.gbp-pricing .gbp-plan__price {
+  color: var(--price-navy);
+  font-size: 2.15rem;
+  line-height: 1.1;
+  margin: 0.6rem 0 0.35rem;
+}
+
+.gbp-pricing .gbp-plan__price small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--price-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gbp-pricing .gbp-plan p.gbp-plan__save {
+  min-height: 1.3rem;
+  margin: 0 0 0.6rem;
+  color: var(--price-aqua) !important;
+  -webkit-text-fill-color: var(--price-aqua) !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.gbp-plan__label {
+  margin: 0.85rem 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--price-muted);
+}
+
+.gbp-pricing .gbp-plan ul {
+  margin: 0.25rem 0 0;
+}
+
+.gbp-pricing .gbp-plan li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--price-ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.gbp-pricing .gbp-plan li i {
+  color: var(--price-aqua);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.gbp-plan__limits li i {
+  color: var(--price-muted);
+}
+
+.gbp-plan__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.gbp-pricing .gbp-btn {
+  justify-content: center;
+  text-align: center;
+  min-height: 46px;
+  width: 100%;
+  padding: 0.75rem 1.15rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.gbp-pricing .gbp-actions .gbp-btn {
+  width: auto;
+  min-width: 11.5rem;
+}
+
+.gbp-compare-scroll {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--price-line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.gbp-compare {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.gbp-compare caption {
+  caption-side: bottom;
+  text-align: left;
+  padding: 0.75rem 1rem 0.9rem;
+  color: var(--price-muted);
+  font-size: 0.85rem;
+}
+
+.gbp-compare th,
+.gbp-compare td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--price-line);
+  color: var(--price-ink);
+  vertical-align: middle;
+}
+
+.gbp-compare thead th {
+  background: var(--price-soft);
+  color: var(--price-navy);
+  font-size: 0.92rem;
+}
+
+.gbp-compare tbody th {
+  font-weight: 600;
+  min-width: 12rem;
+}
+
+.gbp-compare .is-yes {
+  color: var(--price-navy);
+  font-weight: 700;
+}
+
+.gbp-compare .is-no {
+  color: var(--price-muted);
+}
+
+.gbp-faq {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+}
+
+.gbp-faq details {
+  background: #fff;
+  border: 1px solid var(--price-line);
+  border-radius: 0.9rem;
+  padding: 0.2rem 1rem;
+}
+
+.gbp-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--price-navy);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+}
+
+.gbp-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.gbp-faq summary::after {
+  content: "+";
+  color: var(--price-aqua);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.gbp-faq details[open] summary::after {
+  content: "–";
+}
+
+.gbp-faq details p {
+  margin: 0 0 0.9rem;
+}
+
+.gbp-pricing-cta {
+  background: var(--price-navy);
+  color: #fff;
+  padding: 4.25rem 0;
+}
+
+.gbp-pricing-cta h2,
+.gbp-pricing .gbp-pricing-cta h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  margin: 0.4rem 0 0.75rem;
+  max-width: 18ch;
+}
+
+.gbp-pricing .gbp-pricing-cta p,
+.gbp-pricing .gbp-pricing-cta .gbp-hero__lead {
+  color: #f4f8ff !important;
+  -webkit-text-fill-color: #f4f8ff !important;
+}
+
+@media (max-width: 720px) {
+  .gbp-pricing .gbp-subnav {
+    position: static;
+  }
+
+  .gbp-pricing .gbp-pricing-hero {
+    padding: 7.25rem 0 3rem;
+  }
+
+  .gbp-pricing .gbp-actions .gbp-btn,
+  .gbp-pricing .gbp-pricing-cta .gbp-btn {
+    width: 100%;
+  }
+
+  .gbp-bill__switch {
+    width: 100%;
+  }
+
+  .gbp-bill__switch button {
+    flex: 1;
+  }
+}

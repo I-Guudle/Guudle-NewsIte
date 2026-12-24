@@ -23,13 +23,13 @@ const SITE = {
   email: 'info@guudle.com',
   phone: '07908 727559',
   phoneTel: '+447908727559',
-  logo: 'logo/GUUDLE-LOGO22-1.png',
+  logo: 'logo/GUUDLE-LOGO22-1.png?v=22',
 };
 
-function renderLogo(base, { className = 'site-logo h-10 sm:h-11 w-auto object-contain', light = false } = {}) {
+function renderLogo(base, { className = 'site-logo', light = false } = {}) {
   const src = `${base}${SITE.logo}`;
   const cls = light ? `${className} site-logo--light` : className;
-  return `<img src="${src}" alt="${SITE.name}" class="${cls}" width="168" height="48" loading="eager">`;
+  return `<img src="${src}" alt="${SITE.name}" class="${cls}" width="320" height="160" loading="eager">`;
 }
 
 const NAV = {
@@ -413,8 +413,8 @@ function renderHeader() {
       <div class="nav-scroll-progress" aria-hidden="true"></div>
       <div class="nav-inner max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="nav-top-bar flex items-center justify-between gap-4" role="group" aria-label="Site branding and contact">
-          <a href="${base}index.html" class="nav-brand flex items-center group flex-shrink-0" aria-label="${SITE.name} Home">
-            ${renderLogo(base, { className: 'site-logo h-10 sm:h-11 w-auto object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-[1.02]' })}
+          <a href="${base}index.html" class="nav-brand logo-frame flex items-center flex-shrink-0" aria-label="${SITE.name} Home">
+            ${renderLogo(base)}
           </a>
 
           <div class="nav-top-right flex items-center gap-3 sm:gap-4 xl:gap-5 flex-shrink-0">
@@ -453,6 +453,7 @@ function renderHeader() {
               <button type="button" id="nav-search-btn" class="nav-search-trigger nav-icon-btn nav-icon-btn--menu hidden xl:inline-flex" aria-label="Search site" aria-expanded="false" aria-controls="nav-search-panel">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
               </button>
+              <a href="https://portal.guudle.com/authentication/login" class="nav-portal-btn" data-nav-section="client-portal">Client Portal</a>
             </div>
           </div>
         </div>
@@ -488,6 +489,7 @@ function renderMobileMenu(base) {
   const mainLinks = [
     { label: 'Home', href: `${base}index.html`, match: 'index.html' },
     { label: 'Pricing', href: `${base}pages/saas/pricing.html`, match: 'pricing' },
+    { label: 'Client Portal', href: 'https://portal.guudle.com/authentication/login', match: 'portal.guudle.com', portal: true },
     { label: 'Our Work', href: `${base}pages/our-work.html`, match: 'our-work' },
     { label: 'About Us', href: `${base}pages/about.html`, match: 'about' },
     { label: 'Industries', href: `${base}pages/industries.html`, match: 'industries' },
@@ -500,8 +502,8 @@ function renderMobileMenu(base) {
     <aside id="mobile-menu" class="mobile-menu-fullscreen mobile-drawer fixed inset-y-0 right-0 left-auto w-full max-w-md z-[80] overflow-y-auto xl:hidden translate-x-full" role="dialog" aria-modal="true" aria-label="Mobile navigation">
       <div class="min-h-full flex flex-col p-6 sm:p-8">
         <div class="mobile-drawer__header">
-          <a href="${base}index.html" class="flex items-center">
-            ${renderLogo(base, { className: 'site-logo h-10 w-auto object-contain' })}
+          <a href="${base}index.html" class="logo-frame" aria-label="${SITE.name} Home">
+            ${renderLogo(base)}
           </a>
           <button id="mobile-menu-close" class="mobile-drawer__close" aria-label="Close menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -528,7 +530,7 @@ function renderMobileMenu(base) {
                 <div class="mobile-service-group mt-2">
                   <p class="px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">${group.title}</p>
                   ${group.items.map((s) => `
-                    <a href="${base}${s.href}" class="mobile-nav-sublink block px-4 py-2.5 text-sm rounded-lg transition-colors">${s.name}</a>
+                    <a href="${/^https?:\/\//.test(s.href) ? s.href : base + s.href}" class="mobile-nav-sublink block px-4 py-2.5 text-sm rounded-lg transition-colors">${s.name}</a>
                   `).join('')}
                 </div>
               `).join('')}
@@ -536,7 +538,7 @@ function renderMobileMenu(base) {
           </div>
 
           ${mainLinks.slice(1).map((l, i) => `
-            <a href="${l.href}" class="mobile-nav-link block px-4 py-3.5 text-lg rounded-xl" style="--mobile-i:${i + 2}" data-nav-match="${l.match}">${l.label}</a>
+            <a href="${l.href}" class="mobile-nav-link${l.portal ? ' mobile-portal-link' : ''} block px-4 py-3.5 text-lg rounded-xl" style="--mobile-i:${i + 2}" data-nav-match="${l.match}">${l.label}</a>
           `).join('')}
         </nav>
 
@@ -567,8 +569,8 @@ function renderFooter() {
       <div class="site-footer__wrap">
         <div class="site-footer__grid">
           <div class="site-footer__brand site-footer__col">
-            <a href="${base}index.html" class="site-footer__logo" aria-label="${SITE.name} Home">
-              ${renderLogo(base, { className: 'site-logo site-logo--on-dark h-11 w-auto object-contain' })}
+            <a href="${base}index.html" class="site-footer__logo logo-frame" aria-label="${SITE.name} Home">
+              ${renderLogo(base, { className: 'site-logo site-logo--on-dark' })}
             </a>
             <p class="site-footer__tagline">${SITE.tagline}. We deliver enterprise software, cloud engineering, AI innovation, and digital transformation for organizations worldwide.</p>
             <div class="site-footer__contact-mini">

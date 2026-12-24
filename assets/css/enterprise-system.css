@@ -683,3 +683,165 @@ main > section:first-of-type > *:not(.hero-aurora):not(.hero-beam):not(.hero-dot
 .guudle-site.webdev-photo .ent-parallax__badge {
   color: #FFFFFF !important;
 }
+
+/* Homepage hero — logo navy and cyan, same copy and consultation card */
+.home-saas.guudle-site .saas-hero.hero-premium {
+  --logo-navy: #002080;
+  --logo-cyan: #0096d6;
+  background:
+    radial-gradient(ellipse 560px 420px at 88% 0%, rgba(0, 168, 232, 0.22), transparent 68%),
+    radial-gradient(ellipse 480px 420px at 0% 100%, rgba(0, 32, 128, 0.16), transparent 70%),
+    linear-gradient(165deg, #f7fbff 0%, #e7f3ff 42%, #f4f9ff 100%) !important;
+  color: #002080;
+}
+
+.home-saas .saas-hero.hero-premium::before {
+  background:
+    radial-gradient(ellipse 520px 520px at 92% -8%, rgba(0, 174, 239, 0.28), transparent 70%),
+    radial-gradient(ellipse 440px 420px at 4% 108%, rgba(0, 32, 128, 0.2), transparent 72%),
+    radial-gradient(ellipse 360px 280px at 48% 42%, rgba(0, 150, 214, 0.1), transparent 70%) !important;
+}
+
+.home-saas .hero-premium .hero-aurora-1 { background: rgba(0, 174, 239, 0.32); }
+.home-saas .hero-premium .hero-aurora-2 { background: rgba(0, 32, 128, 0.22); }
+.home-saas .hero-premium .hero-aurora-3 { background: rgba(0, 140, 210, 0.16); }
+
+.home-saas .hero-premium .hero-dot-grid {
+  background-image: radial-gradient(rgba(0, 32, 128, 0.16) 1px, transparent 1px);
+}
+
+.home-saas .hero-premium .hero-beam {
+  background:
+    conic-gradient(from 0deg at 50% 40%,
+      rgba(0, 32, 128, 0) 0deg,
+      rgba(0, 174, 239, 0.1) 70deg,
+      rgba(0, 32, 128, 0.08) 160deg,
+      rgba(0, 174, 239, 0.06) 250deg,
+      rgba(0, 32, 128, 0) 320deg);
+}
+
+.home-saas.home-navy-refined .hero-premium h1,
+.home-saas .hero-premium .hero-title,
+.home-saas .hero-premium .hero-gradient-text {
+  color: #002080 !important;
+  -webkit-text-fill-color: #002080 !important;
+}
+
+.home-saas .hero-premium .max-w-xl > p {
+  color: #1a3358 !important;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.home-saas .hero-premium .hero-badge {
+  border-color: rgba(0, 32, 128, 0.22);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 20px rgba(0, 32, 128, 0.08);
+  color: #002080;
+  font-size: 0.84rem;
+}
+
+.home-saas .hero-premium .hero-badge .bg-violet-400,
+.home-saas .hero-premium .hero-badge .bg-violet-500 {
+  background-color: #0096d6 !important;
+}
+
+.home-saas .hero-premium .hero-badge__rating {
+  color: #1a3358;
+}
+
+.home-saas.guudle-site .hero-premium .hero-cta-primary,
+.home-saas.guudle-site .hero-premium button.hero-contact-submit {
+  background: #002080 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #002080 !important;
+  box-shadow: 0 8px 22px rgba(0, 32, 128, 0.28) !important;
+}
+
+.home-saas.guudle-site .hero-premium .hero-cta-primary:hover,
+.home-saas.guudle-site .hero-premium button.hero-contact-submit:hover {
+  background: #001860 !important;
+  border-color: #001860 !important;
+}
+
+.home-saas .hero-premium .hero-cta-secondary {
+  border-color: #002080;
+  color: #002080;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.home-saas .hero-premium .hero-cta-secondary i {
+  color: #0096d6 !important;
+}
+
+.home-saas .hero-premium .hero-feature {
+  background: #ffffff;
+  border-color: rgba(0, 32, 128, 0.14);
+}
+
+.home-saas .hero-premium .hero-feature:hover {
+  border-color: rgba(0, 150, 214, 0.55);
+  box-shadow: 0 16px 32px rgba(0, 32, 128, 0.12);
+}
+
+.home-saas .hero-premium .hero-feature__icon {
+  background: linear-gradient(135deg, #00aeef, #002080);
+  box-shadow: 0 6px 16px rgba(0, 32, 128, 0.28);
+}
+
+.home-saas .hero-premium .hero-feature strong {
+  color: #002080;
+  font-size: 0.84rem;
+}
+
+.home-saas .hero-premium .hero-feature small {
+  color: #24384f;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.home-saas .hero-premium .hero-contact-card {
+  --hc-navy: #002080;
+  border-color: #002080;
+  box-shadow:
+    0 10px 28px rgba(0, 32, 128, 0.12),
+    0 0 0 1px rgba(0, 150, 214, 0.2);
+}
+
+.home-saas .hero-premium .hero-contact-card__title {
+  color: #002080;
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+}
+
+.home-saas .hero-premium .hero-contact-card__sub,
+.home-saas .hero-premium .hero-contact-note {
+  color: #24384f !important;
+  font-size: 0.9rem;
+}
+
+.home-saas.guudle-site .hero-premium .hero-contact-input {
+  color: #10243f !important;
+  border-color: rgba(0, 32, 128, 0.28);
+  background: #f7fbff;
+  font-size: 0.95rem;
+}
+
+.home-saas.guudle-site .hero-premium .hero-contact-input::placeholder {
+  color: #4d6280 !important;
+  opacity: 1 !important;
+}
+
+.home-saas .hero-premium .hero-contact-input:focus {
+  border-color: #0096d6;
+  box-shadow: 0 0 0 3px rgba(0, 150, 214, 0.22);
+}
+
+.home-saas .hero-premium .hero-chip {
+  color: #002080;
+  border-color: rgba(0, 32, 128, 0.16);
+}
+
+.home-saas .hero-premium .hero-chip i {
+  color: #0096d6;
+}
