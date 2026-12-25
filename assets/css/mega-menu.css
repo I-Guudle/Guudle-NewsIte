@@ -1186,3 +1186,12 @@
   .mega-webdev-ctas { justify-content: flex-start; }
   .mega-webdev-featured-grid { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.25rem; }
 }
+
+/* Centre the wide Services panel on the header so it stays inside the viewport. */
+#site-header .mega-menu-item.mega-menu-item--wide {
+  position: static;
+}
+
+#site-header .mega-panel {
+  border-radius: 0.75rem;
+}

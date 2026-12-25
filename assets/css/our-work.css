@@ -20,7 +20,7 @@
 /* ── Hero ── */
 .ow-hero {
   position: relative;
-  background: linear-gradient(165deg, #FAFBFC 0%, #F5F3FF 35%, #ECFDF5 70%, #F7F9FC 100%);
+  background: #f7f8fb;
   color: #002080;
   overflow: hidden;
   padding: 7.5rem 0 5.25rem;
@@ -855,9 +855,10 @@
   flex-direction: column;
   background: #fff;
   border: 1px solid var(--ow-line);
-  border-radius: 1.05rem;
+  border-radius: 0.5rem;
   overflow: hidden;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  box-shadow: 0 8px 20px rgba(0, 32, 128, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 @media (min-width: 768px) {
   .owx-box { flex: 1 1 calc(50% - 0.75rem); max-width: calc(50% - 0.75rem); }
@@ -877,19 +878,12 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.35s ease;
 }
 @media (min-width: 1024px) {
-  .owx-box__media img { filter: grayscale(0.35); opacity: 0.92; }
-  .owx-box:hover .owx-box__media img { filter: grayscale(0); opacity: 1; transform: scale(1.045); }
+  .owx-box:hover .owx-box__media img { transform: scale(1.02); }
 }
-.owx-box__veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(0, 32, 128, 0.4) 100%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
+.owx-box__veil { display: none; }
 .owx-box__body { padding: 1.15rem 1.15rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
 .owx-box h3 {
   font-size: 1.15rem;
@@ -911,12 +905,9 @@
 @media (hover: hover) {
   .owx-box:hover {
     border-color: rgba(0, 32, 128, 0.45);
-    box-shadow: 0 16px 36px rgba(0, 32, 128, 0.08);
-    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 32, 128, 0.08);
   }
-  .owx-box:hover .owx-box__veil { opacity: 1; }
-  .owx-box:hover h3 { transform: translateY(-3px); }
-  .owx-box:hover .ow-link i { transform: translateX(5px); }
+  .owx-box:hover .ow-link i { transform: translateX(3px); }
 }
 
 .owx-path {

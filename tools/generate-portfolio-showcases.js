@@ -332,6 +332,103 @@ const pages = [
         </div>
       </div>`,
   },
+  {
+    slug: 'crm-platform',
+    oldId: 'crm-platform',
+    title: 'CRM Platform',
+    category: 'SaaS Platforms',
+    description: 'Demonstration CRM for pipelines, customer records, activity history, and service follow-up. Fictional data only.',
+    overview: 'A CRM showcase for sales and service teams. Pipeline values, account names, and activity notes on this page are fictional demonstration data.',
+    features: ['CRM Dashboard', 'Pipeline Management', 'Customer Records', 'Activity Timeline', 'Task Follow-up', 'Team Visibility', 'Service Notes', 'Role-based Access'],
+    visual: `
+      <div class="dash crmx" role="img" aria-label="CRM dashboard demonstration with fictional pipeline and account activity">
+        <aside class="crmx-side">
+          <div class="crmx-brand">GUUDLE CRM</div>
+          <span class="is-on">Pipeline</span><span>Accounts</span><span>Activities</span><span>Tasks</span><span>Reports</span>
+        </aside>
+        <div class="crmx-main">
+          <div class="crmx-kpis">
+            <div><b>18</b><span>Open opportunities</span></div>
+            <div><b>£42k</b><span>Demo pipeline</span></div>
+            <div><b>7</b><span>Follow-ups today</span></div>
+            <div><b>3</b><span>Service cases</span></div>
+          </div>
+          <div class="crmx-board">
+            <div class="crmx-col"><strong>Qualified</strong><p>Demo Account A · £6.4k</p><p>Demo Account B · £3.1k</p></div>
+            <div class="crmx-col"><strong>Proposal</strong><p>Demo Account C · £9.8k</p><p>Demo Account D · £4.2k</p></div>
+            <div class="crmx-col"><strong>Negotiation</strong><p>Demo Account E · £12.0k</p></div>
+          </div>
+          <div class="crmx-feed">
+            <strong>Activity timeline</strong>
+            <p>09:20 · Call logged · Demo Account C</p>
+            <p>11:05 · Proposal sent · Demo Account E</p>
+            <p>14:40 · Service note · Demo Account A</p>
+          </div>
+        </div>
+      </div>`,
+  },
+  {
+    slug: 'education-learning-portal',
+    oldId: 'education-portal',
+    title: 'Education Learning Portal',
+    category: 'SaaS Platforms',
+    description: 'Demonstration learning portal for programmes, enrolment, and student-facing resources. Fictional data only.',
+    overview: 'An education portal showcase covering programme catalogues, enrolment, and authenticated learning resources. Learner names and figures are fictional demonstration data.',
+    features: ['Programme Catalogue', 'Enrolment Workflows', 'Student Resource Area', 'Course Schedules', 'Content Management', 'Progress Overview', 'Responsive Learning UI'],
+    visual: `
+      <div class="dash edx" role="img" aria-label="Education learning portal demonstration with fictional programme and enrolment figures">
+        <div class="edx-top"><strong>GUUDLE CAMPUS</strong><span>Demo learning portal · fictional records only</span></div>
+        <div class="edx-body">
+          <nav class="edx-nav"><span class="is-on">Programmes</span><span>Enrolment</span><span>Resources</span><span>Schedule</span></nav>
+          <div class="edx-main">
+            <div class="edx-cards">
+              <div><b>12</b>Demo programmes</div>
+              <div><b>46</b>Open enrolments</div>
+              <div><b>8</b>Resource packs</div>
+            </div>
+            <div class="edx-list">
+              <div><span>Applied Digital Skills</span><span>Enrolment open</span></div>
+              <div><span>Operations Diploma</span><span>Starts 12 Jan</span></div>
+              <div><span>Data Foundations</span><span>Waitlist</span></div>
+              <div><span>Leadership Studio</span><span>Resources published</span></div>
+            </div>
+          </div>
+        </div>
+      </div>`,
+  },
+  {
+    slug: 'multi-vendor-marketplace',
+    oldId: 'marketplace-platform',
+    title: 'Multi-Vendor Marketplace',
+    category: 'E-Commerce',
+    description: 'Demonstration marketplace for vendor onboarding, catalogue control, and order orchestration. Fictional data only.',
+    overview: 'A multi-vendor commerce showcase. Seller names, order values, and catalogue counts are fictional demonstration data.',
+    features: ['Vendor Onboarding', 'Shared Checkout', 'Catalogue Governance', 'Order Orchestration', 'Vendor Dashboards', 'Commission Overview', 'Admin Controls'],
+    visual: `
+      <div class="dash mktx" role="img" aria-label="Marketplace administration demonstration with fictional vendors and orders">
+        <div class="mktx-top"><strong>GUUDLE MARKET</strong><span>Demo operator console</span></div>
+        <div class="mktx-kpis">
+          <div><b>24</b>Active vendors</div>
+          <div><b>186</b>Live listings</div>
+          <div><b>39</b>Orders today</div>
+          <div><b>£7.4k</b>Demo GMV</div>
+        </div>
+        <div class="mktx-grid">
+          <div class="mktx-panel">
+            <strong>Vendor queue</strong>
+            <p>Northline Goods · Review</p>
+            <p>Harbour Home · Approved</p>
+            <p>Cedar Supply · Documents</p>
+          </div>
+          <div class="mktx-panel">
+            <strong>Order board</strong>
+            <p>ORD-4412 · Packed</p>
+            <p>ORD-4418 · Awaiting vendor</p>
+            <p>ORD-4421 · Dispatched</p>
+          </div>
+        </div>
+      </div>`,
+  },
 ];
 
 const PAGE_META = {
@@ -412,6 +509,30 @@ const PAGE_META = {
     related: [
       { name: 'Mobile App Development', href: '../services/mobile-app.html' },
       { name: 'Logistics Management', href: '../services/delivery-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+    ],
+  },
+  'crm-platform': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Node.js', 'PostgreSQL', 'REST APIs'],
+    related: [
+      { name: 'CRM Platforms', href: '../services/crm-systems.html' },
+      { name: 'SaaS Solutions', href: '../services/saas-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+    ],
+  },
+  'education-learning-portal': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL', 'REST APIs'],
+    related: [
+      { name: 'Web Development', href: '../services/website-development.html' },
+      { name: 'SaaS Solutions', href: '../services/saas-platforms.html' },
+      { name: 'UI/UX & Product Design', href: '../services/ui-ux-design.html' },
+    ],
+  },
+  'multi-vendor-marketplace': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL', 'REST APIs', 'Cloud Infrastructure'],
+    related: [
+      { name: 'E-Commerce Development', href: '../services/ecommerce.html' },
+      { name: 'SaaS Solutions', href: '../services/saas-platforms.html' },
       { name: 'Software Development', href: '../services/custom-software-development.html' },
     ],
   },

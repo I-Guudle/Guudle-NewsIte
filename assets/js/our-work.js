@@ -393,14 +393,15 @@
     renderCinemaRow(document.getElementById('ow-cinema-bottom'), CINEMA_BOTTOM);
   }
 
-  function cardHTML(p) {
+  function cardHTML(p, index) {
     const caseUrl = caseHref(p);
     const live = siteHref(p);
     const concept = !live || p.provenance === 'product';
+    const loading = index < 3 ? 'eager' : 'lazy';
     return `
       <article class="owx-box" data-owx-reveal>
-        <a class="owx-box__media" href="${esc(caseUrl)}" aria-label="${esc(p.title)} case study">
-          <img src="${esc(thumb(p))}" alt="${esc(p.title)} ${concept && !live ? 'concept visual' : 'project interface'}" width="1400" height="900" loading="lazy" decoding="async" data-fallback="${esc(p.fallback || '')}">
+        <a class="owx-box__media" href="${esc(caseUrl)}" aria-label="${esc(p.title)} project page">
+          <img src="${esc(thumb(p))}" alt="${esc(p.title)} ${concept && !live ? 'demonstration interface' : 'project interface'}" width="1400" height="900" loading="${loading}" decoding="async" data-fallback="${esc(p.fallback || '')}">
           <span class="owx-box__veil" aria-hidden="true"></span>
         </a>
         <div class="owx-box__body">
@@ -421,7 +422,7 @@
     const status = document.getElementById('ow-status');
     if (!host) return;
     const items = listed().filter((p) => matchesFilter(p, filterState.category));
-    host.innerHTML = items.map((p) => cardHTML(p)).join('');
+    host.innerHTML = items.map((p, i) => cardHTML(p, i)).join('');
     bindFallbacks(host);
     if (empty) empty.hidden = items.length > 0;
     if (status) {

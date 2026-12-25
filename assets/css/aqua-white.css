@@ -131,6 +131,20 @@
 .guudle-site .txx-app p { color: #f5f5f5; }
 .guudle-site .txx-app h4,
 .guudle-site .txx-side strong { color: #f5c518 !important; -webkit-text-fill-color: #f5c518 !important; }
+.guudle-site .mktx,
+.guudle-site .mktx p,
+.guudle-site .mktx span,
+.guudle-site .mktx strong,
+.guudle-site .mktx b {
+  color: #e5e7eb !important;
+  -webkit-text-fill-color: #e5e7eb !important;
+}
+.guudle-site .mktx-top strong,
+.guudle-site .mktx-kpis b,
+.guudle-site .mktx-panel strong {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
 .guudle-site .csd-hero .ow-btn--ghost {
   color: #002080 !important;
   -webkit-text-fill-color: #002080 !important;
