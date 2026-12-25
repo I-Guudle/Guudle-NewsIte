@@ -184,7 +184,7 @@
       <li class="relative group mega-menu-item list-none">
         <button type="button" class="mega-trigger nav-link flex items-center gap-1 cursor-pointer bg-transparent border-0" aria-haspopup="true" data-nav-match="our-work" data-nav-section="portfolio">
           ${faIcon('folder', 'text-xs opacity-70')}
-          <span>Our Work</span>
+          <span>Portfolio</span>
           <span class="nav-plus-indicator" aria-hidden="true">+</span>
         </button>
         <div class="sub_menu mega-panel mega-panel--simple">
@@ -276,11 +276,15 @@
 
   function renderAllMegaMenus(base) {
     if (!window.GuudleMegaMenu) return '';
+    const company = window.GuudleMegaMenu.company;
+    const getStarted = window.GuudleMegaMenu.getStarted;
     return [
+      `<li class="list-none"><a href="${base}index.html" class="nav-link flex items-center gap-1" data-nav-match="index.html" data-nav-section="home"><span>Home</span></a></li>`,
       renderServicesMega(base),
       renderSolutionsMega(base),
       renderPortfolioLink(base),
-      `<li class="list-none"><a href="${base}pages/saas/pricing.html" class="nav-link flex items-center gap-1" data-nav-section="pricing"><span>Pricing</span></a></li>`,
+      renderSimpleDropdown(base, { label: company.label, icon: 'building', items: company.items, navSection: 'company' }),
+      renderSimpleDropdown(base, { label: getStarted.label, icon: 'rocket', items: getStarted.items, navSection: 'get-started' }),
     ].join('');
   }
 
@@ -293,22 +297,11 @@
         title: `Services — ${s.label}`,
         items: s.links.map((l) => ({ name: l.name, href: l.href })),
       }));
-    groups.unshift({
-      title: 'GUUDLE Business Platform',
-      items: [
-        { name: 'Platform Overview', href: 'pages/saas/index.html' },
-        ...(d.platform?.modules || []).map((l) => ({ name: l.name, href: l.href })),
-        { name: 'Pricing', href: 'pages/saas/pricing.html' },
-        { name: 'Sign In', href: 'pages/saas/login.html' },
-        { name: 'Start Free Trial', href: 'pages/saas/register.html' },
-        { name: 'Super Admin Dashboard', href: 'dashboards/admin/index.html' },
-        { name: 'Client Workspace', href: 'dashboards/client/index.html' },
-      ],
-    });
     groups.push(
-      { title: 'Industries', items: [{ name: 'All industries', href: 'pages/industries.html' }, ...d.industries.items.map((l) => ({ name: l.name, href: l.href }))] },
       { title: 'Solutions', items: d.solutions.items.map((l) => ({ name: l.name, href: l.href })) },
-      { title: 'Our Work', items: (d.portfolio?.categories || [{ name: 'View Our Work', href: 'pages/our-work.html' }]).map((l) => ({ name: l.name, href: l.href })) },
+      { title: 'Portfolio', items: [{ name: 'All Projects', href: 'pages/our-work.html' }, ...(d.portfolio?.categories || []).map((l) => ({ name: l.name, href: l.href }))] },
+      { title: 'Company', items: (d.company?.items || []).map((l) => ({ name: l.name, href: l.href })) },
+      { title: 'Get Started', items: (d.getStarted?.items || []).map((l) => ({ name: l.name, href: l.href })) },
     );
     return groups;
   }

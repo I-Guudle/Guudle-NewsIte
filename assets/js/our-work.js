@@ -76,14 +76,15 @@
       ...(p.services || []), ...cats, ...(p.stack || []),
     ].join(' ').toLowerCase();
 
-    if (filter === 'enterprise') return cats.includes('enterprise') || cats.includes('saas');
-    if (filter === 'web') return cats.includes('web') || cats.includes('cms');
-    if (filter === 'mobile') return cats.includes('mobile') || /flutter|android|ios/.test(stack);
+    if (filter === 'website') return cats.includes('web') || cats.includes('cms');
+    if (filter === 'ecommerce') return cats.includes('ecommerce');
+    if (filter === 'saas') return cats.includes('saas');
+    if (filter === 'enterprise') return cats.includes('enterprise');
     if (filter === 'healthcare') return cats.includes('healthcare') || p.industryId === 'healthcare';
-    if (filter === 'ai') return cats.includes('data') || /analytics|intelligence|ai\b|data platform/.test(blob);
-    if (filter === 'cloud') return cats.includes('cloud') || stack.includes('cloud');
-    if (filter === 'platforms') return cats.includes('saas') || cats.includes('enterprise') || cats.includes('ecommerce') || /platform|portal/.test(blob);
-    if (filter === 'experience') return cats.includes('uiux') || cats.includes('cms') || cats.includes('web');
+    if (filter === 'logistics') return cats.includes('logistics') || cats.includes('transportation') || p.industryId === 'logistics';
+    if (filter === 'finance') return cats.includes('finance') || p.industryId === 'finance';
+    if (filter === 'government') return cats.includes('government') || p.industryId === 'government';
+    if (filter === 'mobile') return cats.includes('mobile');
     return cats.includes(filter);
   }
 
@@ -346,6 +347,10 @@
     bar.querySelectorAll('[data-category]').forEach((btn) => {
       btn.addEventListener('click', () => {
         filterState.category = btn.getAttribute('data-category');
+        const next = filterState.category === 'all'
+          ? `${window.location.pathname}${window.location.hash && !CATEGORIES.some((c) => c.id === window.location.hash.slice(1)) ? window.location.hash : ''}`
+          : `${window.location.pathname}?filter=${encodeURIComponent(filterState.category)}`;
+        window.history.replaceState(null, '', next);
         renderCategories();
         renderCollection();
       });
@@ -399,12 +404,11 @@
           <span class="owx-box__veil" aria-hidden="true"></span>
         </a>
         <div class="owx-box__body">
-          <p class="owx-card__cat">${esc(p.categoryLabel || p.industry || '')}</p>
+          <p class="owx-card__cat">${esc(p.industry || p.categoryLabel || '')}</p>
           <h3><a href="${esc(caseUrl)}">${esc(p.title)}</a></h3>
           <p>${esc(p.summary)}</p>
-          <p class="owx-card__tech">${esc(techLine(p))}</p>
           <div class="owx-box__links">
-            <a class="ow-link" href="${esc(caseUrl)}">Explore project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="ow-link" href="${esc(caseUrl)}">View Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             ${live ? `<a class="ow-link" ${visitAttrs(live)}>Visit website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
           </div>
         </div>
@@ -416,10 +420,7 @@
     const empty = document.getElementById('ow-empty');
     const status = document.getElementById('ow-status');
     if (!host) return;
-    let items = listed().filter((p) => matchesFilter(p, filterState.category));
-    if (filterState.category === 'all') {
-      items = items.filter((p) => !CINEMA_IDS.has(p.id));
-    }
+    const items = listed().filter((p) => matchesFilter(p, filterState.category));
     host.innerHTML = items.map((p) => cardHTML(p)).join('');
     bindFallbacks(host);
     if (empty) empty.hidden = items.length > 0;
@@ -572,10 +573,20 @@
     document.head.appendChild(node);
   }
 
+  function applyFilterFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const hash = String(window.location.hash || '').replace(/^#/, '');
+    const requested = params.get('filter') || hash.replace(/^filter-/, '');
+    if (requested && CATEGORIES.some((c) => c.id === requested)) {
+      filterState.category = requested;
+    }
+  }
+
   function init() {
     bindFallbacks(document.querySelector('.ow-collage'));
     renderCinema();
     createSlider(document.getElementById('ow-action'), actionProjects(), { autoplay: true });
+    applyFilterFromUrl();
     renderCategories();
     renderCollection();
     renderSpotlight();

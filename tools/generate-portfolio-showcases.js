@@ -334,6 +334,89 @@ const pages = [
   },
 ];
 
+const PAGE_META = {
+  'logistics-management-system': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'PostgreSQL', 'REST APIs', 'Cloud Infrastructure'],
+    related: [
+      { name: 'Logistics Management', href: '../services/delivery-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+      { name: 'Cloud & Hosting', href: '../services/cloud-solutions.html' },
+    ],
+  },
+  'healthcare-management-platform': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL', 'REST APIs', 'Cloud Infrastructure'],
+    related: [
+      { name: 'Healthcare Management', href: '../services/healthcare-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+      { name: 'Cloud & Hosting', href: '../services/cloud-solutions.html' },
+    ],
+  },
+  'financial-management-system': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'PostgreSQL', 'REST APIs'],
+    related: [
+      { name: 'Financial Management', href: '../services/fintech-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+      { name: 'Analytics Platforms', href: '../services/analytics-dashboards.html' },
+    ],
+  },
+  'government-civic-services-portal': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'PostgreSQL', 'REST APIs', 'Cloud Infrastructure'],
+    related: [
+      { name: 'Government Portals', href: '../industries/government.html' },
+      { name: 'Web Development', href: '../services/website-development.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+    ],
+  },
+  'enterprise-erp-platform': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'PostgreSQL', 'REST APIs', 'Cloud Infrastructure'],
+    related: [
+      { name: 'ERP Solutions', href: '../services/erp-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+      { name: 'Cloud & Hosting', href: '../services/cloud-solutions.html' },
+    ],
+  },
+  'saas-analytics-platform': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Node.js', 'REST APIs', 'Cloud Infrastructure'],
+    related: [
+      { name: 'Analytics Platforms', href: '../services/analytics-dashboards.html' },
+      { name: 'SaaS Solutions', href: '../services/saas-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+    ],
+  },
+  'saas-booking-platform': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'MySQL', 'REST APIs'],
+    related: [
+      { name: 'SaaS Solutions', href: '../services/saas-platforms.html' },
+      { name: 'Web Development', href: '../services/website-development.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+    ],
+  },
+  'saas-customer-portal': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Supabase', 'REST APIs'],
+    related: [
+      { name: 'SaaS Solutions', href: '../services/saas-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+      { name: 'UI/UX & Product Design', href: '../services/ui-ux-design.html' },
+    ],
+  },
+  'saas-business-management-platform': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Next.js', 'Supabase', 'REST APIs'],
+    related: [
+      { name: 'Business Management', href: '../saas/index.html' },
+      { name: 'CRM Platforms', href: '../services/crm-systems.html' },
+      { name: 'SaaS Solutions', href: '../services/saas-platforms.html' },
+    ],
+  },
+  'guudle-taxi': {
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'REST APIs', 'Cloud Infrastructure'],
+    related: [
+      { name: 'Mobile App Development', href: '../services/mobile-app.html' },
+      { name: 'Logistics Management', href: '../services/delivery-platforms.html' },
+      { name: 'Software Development', href: '../services/custom-software-development.html' },
+    ],
+  },
+};
+
 const taxi = {
   slug: 'guudle-taxi',
   oldId: 'guudle-taxi',
@@ -362,7 +445,11 @@ const taxi = {
 
 function shell(page, bodyVisual) {
   const url = `https://guudle.com/pages/portfolio/${page.slug}.html`;
+  const meta = PAGE_META[page.slug] || { technologies: ['HTML5', 'CSS3', 'JavaScript'], related: [] };
   const features = page.features.map((f) => `<li><i class="fas fa-check" aria-hidden="true"></i><span>${f}</span></li>`).join('');
+  const technologies = meta.technologies.map((t) => `<li>${t}</li>`).join('');
+  const related = meta.related.map((item) => `<a class="pf-related__card" href="${item.href}"><strong>${item.name}</strong><span>View service</span></a>`).join('');
+  const shot = `../../assets/images/portfolio/${page.slug}-dashboard.png`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -400,7 +487,7 @@ function shell(page, bodyVisual) {
     {"@type":"Article","headline":"${page.title}","description":"${page.description}","author":{"@type":"Organization","name":"Guudle IT Solutions"},"publisher":{"@type":"Organization","name":"Guudle IT Solutions","url":"https://guudle.com"},"url":"${url}"},
     {"@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Home","item":"https://guudle.com/"},
-      {"@type":"ListItem","position":2,"name":"Our Work","item":"https://guudle.com/pages/our-work.html"},
+      {"@type":"ListItem","position":2,"name":"Portfolio","item":"https://guudle.com/pages/our-work.html"},
       {"@type":"ListItem","position":3,"name":"${page.title}","item":"${url}"}
     ]}
   ]}
@@ -414,7 +501,7 @@ function shell(page, bodyVisual) {
       <div class="pf-hero__inner">
         <nav class="pf-crumb" aria-label="Breadcrumb">
           <a href="../../index.html">Home</a><span>/</span>
-          <a href="../our-work.html">Our Work</a><span>/</span>
+          <a href="../our-work.html">Portfolio</a><span>/</span>
           <span>${page.title}</span>
         </nav>
         <div class="pf-pills">
@@ -425,8 +512,8 @@ function shell(page, bodyVisual) {
         <h1 class="font-display">${page.title}</h1>
         <p>${page.overview}</p>
         <div class="pf-hero__actions">
-          <a class="ow-btn ow-btn--primary" href="../contact.html#contact-inquiry">Start a Project</a>
-          <a class="ow-btn ow-btn--ghost" href="../our-work.html">Back to Our Work</a>
+          <a class="ow-btn ow-btn--primary" href="../contact.html#contact-inquiry">Start Your Project</a>
+          <a class="ow-btn ow-btn--ghost" href="../our-work.html">Back to Portfolio</a>
         </div>
       </div>
     </section>
@@ -452,12 +539,51 @@ function shell(page, bodyVisual) {
         <ul class="pf-features">${features}</ul>
       </div>
     </section>
+    <section class="pf-section" id="technologies">
+      <div class="pf-wrap">
+        <p class="pf-kicker">Technologies</p>
+        <h2 class="font-display">Relevant stack for this showcase</h2>
+        <p class="pf-lead">These items match the described functionality of this demonstration platform. They are not a claim that every Guudle technology was used on every completed project.</p>
+        <ul class="pf-tech">${technologies}</ul>
+      </div>
+    </section>
+    <section class="pf-section pf-section--white" id="responsive">
+      <div class="pf-wrap">
+        <p class="pf-kicker">Responsive experience</p>
+        <h2 class="font-display">Desktop, laptop, tablet, and mobile</h2>
+        <p class="pf-lead">The same platform is presented across common screen sizes so operations, administration, and field use stay readable on each device.</p>
+        <div class="pf-devices">
+          <figure class="pf-device pf-device--desktop">
+            <div class="pf-device__frame"><img src="${shot}" alt="${page.title} desktop demonstration interface" width="1440" height="900" loading="lazy" decoding="async"></div>
+            <figcaption>Desktop</figcaption>
+          </figure>
+          <figure class="pf-device pf-device--laptop">
+            <div class="pf-device__frame"><img src="${shot}" alt="${page.title} laptop demonstration interface" width="1280" height="800" loading="lazy" decoding="async"></div>
+            <figcaption>Laptop</figcaption>
+          </figure>
+          <figure class="pf-device pf-device--tablet">
+            <div class="pf-device__frame"><img src="${shot}" alt="${page.title} tablet demonstration interface" width="834" height="1112" loading="lazy" decoding="async"></div>
+            <figcaption>Tablet</figcaption>
+          </figure>
+          <figure class="pf-device pf-device--mobile">
+            <div class="pf-device__frame"><img src="${shot}" alt="${page.title} mobile demonstration interface" width="390" height="844" loading="lazy" decoding="async"></div>
+            <figcaption>Mobile</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="pf-section" id="related-services">
+      <div class="pf-wrap">
+        <p class="pf-kicker">Related services</p>
+        <h2 class="font-display">Services that support this platform</h2>
+        <div class="pf-related">${related}</div>
+      </div>
+    </section>
     <section class="pf-cta">
-      <h2 class="font-display">Discuss a similar platform</h2>
-      <p>Tell us about the operation you want to run, and we can shape a delivery plan around it.</p>
+      <h2 class="font-display">Ready to Build Your Digital Platform?</h2>
+      <p>Guudle IT Solutions can design, develop and implement tailored software solutions around your operations, users, and delivery goals.</p>
       <div class="pf-cta__actions">
-        <a class="ow-btn ow-btn--primary" href="../contact.html#contact-inquiry">Start a Project</a>
-        <a class="ow-btn ow-btn--ghost" href="../contact.html">Talk to Our Team</a>
+        <a class="ow-btn ow-btn--primary" href="../contact.html#contact-inquiry">Start Your Project</a>
       </div>
     </section>
   </main>

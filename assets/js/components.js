@@ -488,12 +488,10 @@ function getMobileGroups() {
 function renderMobileMenu(base) {
   const mainLinks = [
     { label: 'Home', href: `${base}index.html`, match: 'index.html' },
-    { label: 'Pricing', href: `${base}pages/saas/pricing.html`, match: 'pricing' },
-    { label: 'Client Portal', href: 'https://portal.guudle.com/authentication/login', match: 'portal.guudle.com', portal: true },
-    { label: 'Our Work', href: `${base}pages/our-work.html`, match: 'our-work' },
+    { label: 'Portfolio', href: `${base}pages/our-work.html`, match: 'our-work' },
     { label: 'About Us', href: `${base}pages/about.html`, match: 'about' },
-    { label: 'Industries', href: `${base}pages/industries.html`, match: 'industries' },
-    { label: 'Contact', href: `${base}pages/contact.html`, match: 'contact' },
+    { label: 'Contact Us', href: `${base}pages/contact.html`, match: 'contact' },
+    { label: 'Client Portal', href: 'https://portal.guudle.com/authentication/login', match: 'portal.guudle.com', portal: true },
   ];
   const mobileGroups = getMobileGroups();
 
@@ -522,7 +520,7 @@ function renderMobileMenu(base) {
 
           <div class="mobile-nav-accordion py-1" style="--mobile-i:1">
             <button type="button" class="mobile-accordion-trigger w-full flex items-center justify-between px-4 py-3.5 text-lg rounded-xl" aria-expanded="false">
-              Browse Services
+              Browse Menu
               <svg class="mobile-accordion-chevron w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div class="mobile-accordion-panel max-h-0 overflow-hidden transition-all duration-400">
@@ -598,7 +596,7 @@ function renderFooter() {
             { name: 'About Us', href: 'pages/about.html' },
             { name: 'Industries', href: 'pages/industries.html' },
             { name: 'Our Process', href: 'pages/our-process.html' },
-            { name: 'Our Work', href: 'pages/our-work.html' },
+            { name: 'Portfolio', href: 'pages/our-work.html' },
             { name: 'Testimonials', href: 'pages/testimonials.html' },
             { name: 'Contact', href: 'pages/contact.html' },
           ])}
